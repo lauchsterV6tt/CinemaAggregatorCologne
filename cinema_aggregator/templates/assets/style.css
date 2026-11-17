@@ -1,0 +1,104 @@
+:root {
+  --bg: #14121b;
+  --fg: #f1eee9;
+  --accent: #e8b64c;
+  --muted: #9a94a8;
+  --card: #221e2e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.5;
+}
+
+.site-header {
+  padding: 1.5rem 2rem 0;
+  border-bottom: 1px solid #322c42;
+}
+
+.site-title {
+  color: var(--accent);
+  font-size: 1.4rem;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+
+.tab {
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.tab.active, .tab:hover { background: var(--card); color: var(--fg); }
+
+main { max-width: 62rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+
+.day-list { list-style: none; padding: 0; }
+.day-list li { margin: 0.25rem 0; }
+.day-list a { color: var(--fg); text-decoration: none; }
+.day-list a:hover { color: var(--accent); }
+
+/* Day grid: screening times as rows, cinemas as columns. */
+.grid-wrap { overflow-x: auto; margin-top: 1rem; }
+
+table.grid {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table.grid th {
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  border-bottom: 2px solid #322c42;
+}
+
+table.grid td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid #322c42;
+  vertical-align: top;
+  min-width: 9rem;
+}
+
+table.grid td.empty { background: transparent; }
+table.grid tbody th.time-col,
+table.grid thead th.time-col {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  width: 1%;
+}
+
+table.grid tbody tr:nth-child(odd) td:not(.empty) { background: var(--card); }
+
+.film a { color: var(--fg); text-decoration: none; }
+.film a:hover { text-decoration: underline; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+  padding: 1rem 0 2rem;
+}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} — {{ ui }}{% endblock %}
+{% block content %}
+  <h1>{{ page.title }}</h1>
+  {% if not page.rows %}
+    <p>Heute keine Vorstellungen.</p>
+  {% else %}
+  <div class="grid-wrap">
+    <table class="grid">
+      <thead>
+        <tr>
+          <th class="time-col"><span class="visually-hidden">Uhrzeit</span></th>
+          {% for cinema in page.cinemas %}
+            <th scope="col">{{ cinema }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in page.rows %}
+        <tr>
+          <th scope="row" class="time-col">{{ row.label }}</th>
+          {% for cell in row.cells %}
+            <td class="{% if not cell %}empty{% endif %}">
+              {% for screening in cell %}
+                <div class="film">
+                  {% if screening.detail_url %}
+                    <a href="{{ screening.detail_url }}">{{ screening.title }}</a>
+                  {% else %}
+                    {{ screening.title }}
+                  {% endif %}
+                </div>
+              {% endfor %}
+            </td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+{% endblock %}

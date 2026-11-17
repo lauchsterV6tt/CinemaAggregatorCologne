@@ -1,0 +1,70 @@
+# Cinema sources. One [sources.<key>] table per cinema site.
+#
+# scraper = "kinoheld"
+#   For cinemas whose program comes from the Kinoheld ticketing GraphQL API.
+#     cinema_id   = numeric Kinoheld cinema id (required)
+#     api_url     = GraphQL endpoint (default https://next-live.kinoheld.de/graphql)
+#     cinema_path = "{city}/{cinema}" slug used to build booking links
+#     days        = how many days of program to request (default 14)
+#
+# scraper = "jsonld"
+#   For sites embedding schema.org JSON-LD (ScreeningEvent / Movie). No
+#   selectors needed — works as-is on most modern cinema platforms.
+#
+# scraper = "css"
+#   For plain HTML listings. Requires selectors:
+#     item  = CSS selector for one listing block
+#     title = selector within item for the film name
+#     time  = selector within item for a showtime (repeatable)
+#     group = optional container (e.g. one day block) holding its date via
+#     date  =   a selector matched inside `group` (items inherit the date)
+#   Showtimes are read from the `datetime`/`data-start`/`data-date`
+#   attributes when present, otherwise from the element text using
+#   time_formats / date_formats (strptime patterns).
+#
+# scraper = "text"
+#   For programs published as bold day headers plus "HH:MM Title" lines.
+#   Requires `container` (element holding the program); `day_pattern` and
+#   `entry_pattern` are regexes with German defaults.
+
+[sources.off-broadway]
+name = "Off Broadway"
+scraper = "jsonld"
+url = "https://www.off-broadway.de/programm"
+timezone = "Europe/Berlin"
+
+[sources.filmhaus]
+name = "Filmhaus Köln"
+scraper = "css"
+url = "https://filmhaus-koeln.de/kalender"
+timezone = "Europe/Berlin"
+# CSS-module class suffixes change between deploys, so match the stable
+# semantic prefixes with attribute selectors instead.
+# The date ("17.11.") sits on the day block, not in each entry.
+yearless_dates = true
+date_formats = ["%d.%m.", "%d.%m.%Y"]
+
+[sources.filmhaus.selectors]
+group = '[class*="calendar-table_day__"]'
+date = '[class*="calendar-table_date__"]'
+item = '[class*="calendar-table_timeDescription__"]'
+title = '[class*="calendar-table_description__"]'
+time = '[class*="calendar-table_time__"]'
+
+[sources.filmpalette]
+name = "Filmpalette Köln"
+scraper = "text"
+url = "http://www.filmpalette-koeln.de/spielplan.html"
+timezone = "Europe/Berlin"
+container = "p" # program lines live in <p> blocks under the Spielplan heading
+time_formats = ["%H:%M"]
+
+[sources.odeon]
+# odeon-koeln.de embeds the Kinoheld ticketing widget and has no scrapeable
+# program page; the program comes from Kinoheld's public GraphQL endpoint.
+name = "ODEON Lichtspieltheater Köln"
+scraper = "kinoheld"
+url = "https://www.odeon-koeln.de"
+timezone = "Europe/Berlin"
+cinema_id = "1018"
+cinema_path = "kino-koeln/odeon-lichtspieltheater-koeln"

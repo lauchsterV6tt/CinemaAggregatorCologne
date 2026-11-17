@@ -1,0 +1,88 @@
+# CinemaAggregator
+
+Scrapes a configurable set of cinema websites and builds a static website
+showing what's playing each day.
+
+## Rules of engagement
+
+- UV is the only project manager and Python runner. Nothing is installed with
+  pip, Homebrew, or the system Python.
+- Scrape targets are configured in `sources.toml`, never hardcoded.
+
+## Commands
+
+```sh
+uv sync                                        # create .venv and install dependencies
+uv run python -m cinema_aggregator build       # scrape live sites, build site/
+uv run python -m cinema_aggregator build --demo # build from bundled fixtures, no network
+uv run pytest                                  # run tests
+```
+
+The start page (`site/index.html`) shows the current day's schedule under the
+title "Heute"; the tab bar covers the following days in a compact German
+format (e.g. "Mi. 18.11.2026") up to 7 days total. Each day renders as a
+calendar grid with screening times as rows and cinemas as columns. Screenings
+without a parseable date are skipped. Deploy the `site/` directory anywhere
+static (GitHub Pages, Netlify, plain nginx).
+
+## Adding a cinema
+
+Add a table to `sources.toml`:
+
+```toml
+# Sites that embed schema.org JSON-LD (most modern cinema platforms):
+[sources.my-cinema]
+name = "My Cinema"
+scraper = "jsonld"
+url = "https://mycinema.example.com/listings"
+timezone = "Europe/London"
+
+# Sites with plain HTML listings (CSS selectors):
+[sources.my-other-cinema]
+name = "My Other Cinema"
+scraper = "css"
+url = "https://other.example.com/whatson"
+timezone = "Europe/London"
+
+[sources.my-other-cinema.selectors]
+item = "article.showing"
+title = "h3.film-title"
+time = "time.showtime"
+date = ".showing-date"
+# Optional: date on a surrounding day block, inherited by its items
+# group = "div.day"
+# date  = "h2.day-date"
+
+# Sites publishing the program as bold day headers plus "HH:MM Title"
+# lines (Filmpalette-style), with German month names by default:
+[sources.text-cinema]
+name = "Text Cinema"
+scraper = "text"
+url = "https://text.example.com/spielplan.html"
+timezone = "Europe/Berlin"
+container = "p"
+
+# Cinemas whose program comes from the Kinoheld ticketing platform
+# (e.g. ODEON Köln, whose own site only embeds the Kinoheld widget):
+[sources.kinoheld-cinema]
+name = "Kinoheld Cinema"
+scraper = "kinoheld"
+url = "https://thecinema.example.com"
+timezone = "Europe/Berlin"
+cinema_id = "1018"                                  # required
+cinema_path = "kino-koeln/odeon-lichtspieltheater-koeln"  # for booking links
+# api_url = "https://next-live.kinoheld.de/graphql"  # default endpoint
+# days = 14                                         # days of program requested
+```
+
+Showtimes are read from `datetime`/`data-start`/`data-date` attributes when
+present, otherwise from element text parsed with the configured formats.
+Dates without a year ("17.11.") resolve to the next upcoming occurrence when
+`yearless_dates = true`. Screenings without a parseable date are skipped, and one broken source never
+aborts a build.
+
+Currently configured: [Off Broadway](https://www.off-broadway.de/programm),
+[Filmhaus Köln](https://filmhaus-koeln.de/kalender),
+[Filmpalette Köln](http://www.filmpalette-koeln.de/spielplan.html) and
+[ODEON Lichtspieltheater Köln](https://www.odeon-koeln.de) (via the Kinoheld
+GraphQL API).

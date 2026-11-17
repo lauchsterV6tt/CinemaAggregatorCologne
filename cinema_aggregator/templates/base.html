@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ title }} — {{ ui }}{% endblock %}</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="index.html">{{ ui }}</a>
+    <nav class="tabs">
+      <a href="index.html" class="tab {% if current == 'index.html' %}active{% endif %}">Heute</a>
+      {% for page in pages %}
+        <a href="{{ page.filename }}" class="tab {% if current == page.filename %}active{% endif %}">{{ page.title }}</a>
+      {% endfor %}
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  {% if generated_at %}
+  <footer>Stand: {{ generated_at.strftime('%d.%m.%Y %H:%M') }}</footer>
+  {% endif %}
+</body>
+</html>

@@ -1,0 +1,495 @@
+{
+  "data": {
+    "programByDay": {
+      "data": [
+        {
+          "date": "2026-11-17",
+          "showGroups": [
+            {
+              "name": "Biermann",
+              "movie": {
+                "title": "Biermann"
+              },
+              "shows": {
+                "data": [
+                  {
+                    "name": "BIERMANN",
+                    "beginning": "2026-11-17T15:15:00+01:00",
+                    "urlSlug": "3712553068",
+                    "movie": {
+                      "title": "Biermann"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Alte Liebe",
+              "movie": {
+                "title": "Alte Liebe"
+              },
+              "shows": {
+                "data": [
+                  {
+                    "name": "ALTE LIEBE",
+                    "beginning": "2026-11-17T15:30:00+01:00",
+                    "urlSlug": "3712600716",
+                    "movie": {
+                      "title": "Alte Liebe"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Ein Talent fürs Morden",
+              "movie": {
+                "title": "Ein Talent fürs Morden"
+              },
+              "shows": {
+                "data": [
+                  {
+                    "name": "EIN TALENT FÜRS MORDEN",
+                    "beginning": "2026-11-17T15:45:00+01:00",
+                    "urlSlug": "3712551045",
+                    "movie": {
+                      "title": "Ein Talent fürs Morden"
+                    }
+                  },
+                  {
+                    "name": "EIN TALENT FÜRS MORDEN",
+                    "beginning": "2026-11-17T20:00:00+01:00",
+                    "urlSlug": "3712530468",
+                    "movie": {
+                      "title": "Ein Talent fürs Morden"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Heimsuchung - Eine Jahrhundertgeschichte",
+              "movie": {
+                "title": "Heimsuchung - Eine Jahrhundertgeschichte"
+              },
+              "shows": {
+                "data": [
+                  {
+                    "name": "HEIMSUCHUNG - EINE JAHRHUNDERTGESCHICHTE",
+                    "beginning": "2026-11-17T17:30:00+01:00",
+                    "urlSlug": "3712539247",
+                    "movie": {
+                      "title": "Heimsuchung - Eine Jahrhundertgeschichte"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Lügen über meine Mutter",
+              "movie": {
+                "title": "Lügen über meine Mutter"
+              },
+              "shows": {
+                "data": [
+                  {
+                    "name": "LÜGEN ÜBER MEINE MUTTER",
+                    "beginning": "2026-11-17T17:45:00+01:00",
+                    "urlSlug": "3712569634",
+                    "movie": {
+                      "title": "Lügen über meine Mutter"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Wild Horse Nine",
+              "movie": {
+                "title": "Wild Horse Nine"
+              },
+              "shows": {
+                "data": [
+                  {
+                    "name": "WILD HORSE NINE",
+                    "beginning": "2026-11-17T18:00:00+01:00",
+                    "urlSlug": "3712529742",
+                    "movie": {
+                      "title": "Wild Horse Nine"
+                    }
+                  },
+                  {
+                    "name": "WILD HORSE NINE",
+                    "beginning": "2026-11-17T20:30:00+01:00",
+                    "urlSlug": "3702039276",
+                    "movie": {
+                      "title": "Wild Horse Nine"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Minotaurus",
+              "movie": {
+                "title": "Minotaurus"
+              },
+              "shows": {
+                "data": [
+                  {
+                    "name": "MINOTAURUS",
+                    "beginning": "2026-11-17T19:45:00+01:00",
+                    "urlSlug": "3712530676",
+                    "movie": {
+                      "title": "Minotaurus"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-11-18",
+          "showGroups": [
+            {
+              "name": "Biermann",
+              "movie": {
+                "title": "Biermann"
+              },
+              "shows": {
+                "data": [
+                  {
+                    "name": "BIERMANN",
+                    "beginning": "2026-11-18T15:15:00+01:00",
+                    "urlSlug": "3712572457",
+                    "movie": {
+                      "title": "Biermann"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Ein Talent fürs Morden",
+              "movie": {
+                "title": "Ein Talent fürs Morden"
+              },
+              "shows": {
+                "data": [
+                  {
+                    "name": "EIN TALENT FÜRS MORDEN",
+                    "beginning": "2026-11-18T15:45:00+01:00",
+                    "urlSlug": "3712530494",
+                    "movie": {
+                      "title": "Ein Talent fürs Morden"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Heimsuchung - Eine Jahrhundertgeschichte",
+              "movie": {
+                "title": "Heimsuchung - Eine Jahrhundertgeschichte"
+              },
+              "shows": {
+                "data": [
+                  {
+                    "name": "HEIMSUCHUNG - EINE JAHRHUNDERTGESCHICHTE",
+                    "beginning": "2026-11-18T14:30:00+01:00",
+                    "urlSlug": "3712549976",
+                    "movie": {
+                      "title": "Heimsuchung - Eine Jahrhundertgeschichte"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Wild Horse Nine",
+              "movie": {
+                "title": "Wild Horse Nine"
+              },
+              "shows": {
+                "data": [
+                  {
+                    "name": "WILD HORSE NINE",
+                    "beginning": "2026-11-18T18:00:00+01:00",
+                    "urlSlug": "3712529812",
+                    "movie": {
+                      "title": "Wild Horse Nine"
+                    }
+                  },
+                  {
+                    "name": "WILD HORSE NINE",
+                    "beginning": "2026-11-18T20:30:00+01:00",
+                    "urlSlug": "3712529824",
+                    "movie": {
+                      "title": "Wild Horse Nine"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Minotaurus",
+              "movie": {
+                "title": "Minotaurus"
+              },
+              "shows": {
+                "data": [
+                  {
+                    "name": "MINOTAURUS",
+                    "beginning": "2026-11-18T19:45:00+01:00",
+                    "urlSlug": "3712530609",
+                    "movie": {
+                      "title": "Minotaurus"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Vaterland",
+              "movie": {
+                "title": "Vaterland  zu Gast Hauptdarsteller Hanns Zischler"
+              },
+              "shows": {
+                "data": [
+                  {
+                    "name": "VATERLAND",
+                    "beginning": "2026-11-18T14:00:00+01:00",
+                    "urlSlug": "3712572820",
+                    "movie": {
+                      "title": "Vaterland  zu Gast Hauptdarsteller Hanns Zischler"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Helene Weigel - Revolutionärin im Rampenlicht",
+              "movie": {
+                "title": "Helene Weigel - Revolutionärin im Rampenlicht"
+              },
+              "shows": {
+                "data": [
+                  {
+                    "name": "DOK-Premiere: HELENE WEIGEL: REVOLUTIONÄRIN IM RAMPENLICHT zu Gast Regisseurin Maria Wischnewski",
+                    "beginning": "2026-11-18T17:00:00+01:00",
+                    "urlSlug": "3664202036",
+                    "movie": {
+                      "title": "Helene Weigel - Revolutionärin im Rampenlicht"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Leica – Ein Jahrhundert in Bildern",
+              "movie": {
+                "title": "Leica – Ein Jahrhundert in Bildern"
+              },
+              "shows": {
+                "data": [
+                  {
+                    "name": "LEICA - EIN JAHRHUNDERT IN BILDERN",
+                    "beginning": "2026-11-18T17:45:00+01:00",
+                    "urlSlug": "3712549858",
+                    "movie": {
+                      "title": "Leica – Ein Jahrhundert in Bildern"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "2m² - Wo ist dein Platz für die Ewigkeit?",
+              "movie": {
+                "title": "2m² - Wo ist dein Platz für die Ewigkeit?"
+              },
+              "shows": {
+                "data": [
+                  {
+                    "name": "Vom Leben und Tod: 2M² - WO IST DEIN PLATZ FÜR DIE EWIGKEIT?",
+                    "beginning": "2026-11-18T19:30:00+01:00",
+                    "urlSlug": "3689099425",
+                    "movie": {
+                      "title": "2m² - Wo ist dein Platz für die Ewigkeit?"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "showGroups": [
+            {
+              "name": "Ein Talent fürs Morden",
+              "movie": {
+                "title": "Ein Talent fürs Morden"
+              },
+              "shows": {
+                "data": [
+                  {
+                    "name": "EIN TALENT FÜRS MORDEN",
+                    "beginning": "2026-11-19T20:00:00+01:00",
+                    "urlSlug": "3719439907",
+                    "movie": {
+                      "title": "Ein Talent fürs Morden"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Heimsuchung - Eine Jahrhundertgeschichte",
+              "movie": {
+                "title": "Heimsuchung - Eine Jahrhundertgeschichte"
+              },
+              "shows": {
+                "data": [
+                  {
+                    "name": "HEIMSUCHUNG - EINE JAHRHUNDERTGESCHICHTE",
+                    "beginning": "2026-11-19T17:15:00+01:00",
+                    "urlSlug": "3719442291",
+                    "movie": {
+                      "title": "Heimsuchung - Eine Jahrhundertgeschichte"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Wild Horse Nine",
+              "movie": {
+                "title": "Wild Horse Nine"
+              },
+              "shows": {
+                "data": [
+                  {
+                    "name": "WILD HORSE NINE",
+                    "beginning": "2026-11-19T18:00:00+01:00",
+                    "urlSlug": "3719439726",
+                    "movie": {
+                      "title": "Wild Horse Nine"
+                    }
+                  },
+                  {
+                    "name": "WILD HORSE NINE",
+                    "beginning": "2026-11-19T20:30:00+01:00",
+                    "urlSlug": "3719439818",
+                    "movie": {
+                      "title": "Wild Horse Nine"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Vaterland",
+              "movie": {
+                "title": "Vaterland  zu Gast Hauptdarsteller Hanns Zischler"
+              },
+              "shows": {
+                "data": [
+                  {
+                    "name": "VATERLAND",
+                    "beginning": "2026-11-19T13:30:00+01:00",
+                    "urlSlug": "3720539948",
+                    "movie": {
+                      "title": "Vaterland  zu Gast Hauptdarsteller Hanns Zischler"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Helene Weigel - Revolutionärin im Rampenlicht",
+              "movie": {
+                "title": "Helene Weigel - Revolutionärin im Rampenlicht"
+              },
+              "shows": {
+                "data": [
+                  {
+                    "name": "HELENE WEIGEL: REVOLUTIONÄRIN IM RAMPENLICHT",
+                    "beginning": "2026-11-19T15:15:00+01:00",
+                    "urlSlug": "3719523273",
+                    "movie": {
+                      "title": "Helene Weigel - Revolutionärin im Rampenlicht"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Leica – Ein Jahrhundert in Bildern",
+              "movie": {
+                "title": "Leica – Ein Jahrhundert in Bildern"
+              },
+              "shows": {
+                "data": [
+                  {
+                    "name": "LEICA - EIN JAHRHUNDERT IN BILDERN",
+                    "beginning": "2026-11-19T17:45:00+01:00",
+                    "urlSlug": "3719637555",
+                    "movie": {
+                      "title": "Leica – Ein Jahrhundert in Bildern"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "La Bola Negra",
+              "movie": {
+                "title": "La Bola Negra"
+              },
+              "shows": {
+                "data": [
+                  {
+                    "name": "LA BOLA NEGRA",
+                    "beginning": "2026-11-19T14:15:00+01:00",
+                    "urlSlug": "3720523031",
+                    "movie": {
+                      "title": "La Bola Negra"
+                    }
+                  },
+                  {
+                    "name": "LA BOLA NEGRA",
+                    "beginning": "2026-11-19T19:45:00+01:00",
+                    "urlSlug": "3719682609",
+                    "movie": {
+                      "title": "La Bola Negra"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Der Regenbogenfisch",
+              "movie": {
+                "title": "Der Regenbogenfisch"
+              },
+              "shows": {
+                "data": [
+                  {
+                    "name": "DER REGENBOGENFISCH",
+                    "beginning": "2026-11-19T15:30:00+01:00",
+                    "urlSlug": "3720522624",
+                    "movie": {
+                      "title": "Der Regenbogenfisch"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,30 @@
+[project]
+name = "cinema-aggregator"
+version = "0.1.0"
+description = "Scrapes cinema websites and builds a static site showing what's playing each day."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "requests>=2.32",
+    "beautifulsoup4>=4.12",
+    "jinja2>=3.1",
+]
+
+[project.scripts]
+cinema-aggregator = "cinema_aggregator.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["cinema_aggregator"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
