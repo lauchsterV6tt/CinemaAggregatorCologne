@@ -6,6 +6,7 @@ import argparse
 import sys
 from pathlib import Path
 
+from .films import enrich_screenings
 from .sources import ConfigError, load_config
 from .scrapers import scrape_all
 from .site import build_site
@@ -44,10 +45,13 @@ def main(argv: list[str] | None = None) -> int:
         from .demo import demo_screenings
 
         screenings = demo_screenings(config)
+        # demo builds are offline by contract: cache-only, never a TMDb lookup
+        screenings = enrich_screenings(screenings, allow_network=False)
         print(f"demo mode: rendering {len(screenings)} fixture screenings")
     else:
         screenings = scrape_all(config)
         print(f"scraped {len(screenings)} screenings from {len(config.sources)} source(s)")
+        screenings = enrich_screenings(screenings)
 
     out = build_site(screenings, args.out)
     print(f"site written to {out}/index.html")

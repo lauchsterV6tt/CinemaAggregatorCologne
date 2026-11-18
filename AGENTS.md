@@ -39,6 +39,10 @@ Guidance for coding agents working in this repository.
   - `site.py` — renders the static site: day pages as a calendar grid
     (time rows × cinema columns), 7-day window, today = `index.html`
     ("Heute"), German tab titles like "Mi. 18.11.2026".
+  - `films.py` — post-scrape enrichment: release year + original title per
+    film via TMDb, cached forever in `film_meta.json` (keyed by normalized
+    title); lookups throttle, honor Retry-After on 429, and fail soft.
+    `TMDB_API_KEY` enables lookups; demo builds are cache-only.
   - `templates/` — Jinja2 templates; `templates/assets/style.css` is copied
     to the output directory.
   - `demo_data/` — offline fixtures, one per source (`.html`, or `.json` for

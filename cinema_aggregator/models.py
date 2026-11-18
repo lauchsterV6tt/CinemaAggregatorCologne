@@ -16,6 +16,9 @@ class Screening:
     title: str
     start: datetime | None
     detail_url: str | None = None
+    # Optional TMDb lookups, filled by films.enrich_screenings after scraping.
+    release_year: str | None = None
+    original_title: str | None = None
 
     @property
     def day(self) -> date | None:

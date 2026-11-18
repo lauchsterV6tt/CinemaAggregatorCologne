@@ -25,6 +25,26 @@ calendar grid with screening times as rows and cinemas as columns. Screenings
 without a parseable date are skipped. Deploy the `site/` directory anywhere
 static (GitHub Pages, Netlify, plain nginx).
 
+## Film metadata (release year, original title)
+
+After scraping, the build enriches each screening with the film's release year
+and original title (shown when it differs from the scraped title) next to the
+name in the schedule. Data comes from the TMDb search API.
+
+- Set `TMDB_API_KEY` (a free v3 key from themoviedb.org) in the environment to
+  enable lookups. Without it, the site builds from the cache alone.
+- Lookups are cached forever in `film_meta.json` (committed), keyed by
+  normalized title (`STRANGE HARVEST (OmU)` -> `strange harvest`), one entry per
+  unique film no matter how many cinemas or days show it. A `null` value marks
+  a title TMDb does not know — it is never queried again (delete the entry to
+  re-query).
+- 429 avoidance comes from the cache, not from speed: only titles never seen
+  before are queried (a handful per rebuild). Lookups are throttled to ~2.5/s,
+  and on 429 the client honors `Retry-After` or backs off exponentially, giving
+  up after three attempts. Failed lookups degrade gracefully: the film renders
+  without metadata and is retried on the next build.
+- Demo builds (`--demo`) never touch the network; they apply only cached data.
+
 ## Adding a cinema
 
 Add a table to `sources.toml`:

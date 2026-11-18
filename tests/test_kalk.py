@@ -25,7 +25,7 @@ SOURCE = Source(
         "title": "td.column-3",
         "time": "td.column-1",
         "title_exclude": "em",
-        "link": "a[href*='kinoheld']",
+        "link": "a:-soup-contains('Mehr Infos')",
     },
     date_formats=("%d.%m.", "%d.%m.%Y"),
     time_formats=("%H:%M Uhr", "%H.%M Uhr", "%H:%M", "%H.%M"),
@@ -59,13 +59,11 @@ def test_title_excludes_em_commentary():
     assert any("Wiederaufführung" in (s.title or "") for s in found) is False
 
 
-def test_booking_link_preferred_over_info_link():
+def test_info_link_used_over_booking_link():
     found = css.parse_screenings(_fixture_html(), SOURCE, today=date(2026, 11, 17))
     strange = [s for s in found if "STRANGE HARVEST" in (s.title or "")]
     assert strange
-    assert strange[0].detail_url.startswith(
-        "https://www.kinoheld.de/kino/koeln/lichtspiele-koeln-kalk/vorstellung/"
-    )
+    assert strange[0].detail_url == "https://www.lichtspiele-kalk.de/filme/strange-harvest-2025/"
 
 
 def test_preview_tables_without_day_header_are_skipped():

@@ -83,7 +83,9 @@ cinema_path = "kino-koeln/odeon-lichtspieltheater-koeln"
 
 [sources.kalk]
 # TablePress tables, one per day: thead holds a yearless "Di 17.11.", rows
-# hold "16.00 Uhr" + film (with italic commentary) + kinoheld booking link.
+# hold "16.00 Uhr" + film (with italic commentary) + "Mehr Infos" link (the
+# film's detail page, sometimes external) + kinoheld booking link. The
+# schedule links to the info page, not the booking widget.
 name = "Lichtspiele Kalk"
 scraper = "css"
 url = "https://www.lichtspiele-kalk.de/programm/"
@@ -99,7 +101,7 @@ item = "tbody tr"
 title = "td.column-3"
 time = "td.column-1"
 title_exclude = "em"
-link = "a[href*='kinoheld']"
+link = "a:-soup-contains('Mehr Infos')"
 
 [sources.metropolis]
 # Standard schema.org ScreeningEvents embedded in the page.

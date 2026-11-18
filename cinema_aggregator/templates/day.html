@@ -28,6 +28,12 @@
                   {% else %}
                     {{ screening.title }}
                   {% endif %}
+                  {% if screening.release_year or screening.original_title %}
+                    <span class="film-meta">
+                      {%- if screening.release_year %}{{ screening.release_year }}{% endif -%}
+                      {%- if screening.original_title %}{% if screening.release_year %} · {% endif %}OT: {{ screening.original_title }}{% endif -%}
+                    </span>
+                  {% endif %}
                 </div>
               {% endfor %}
             </td>

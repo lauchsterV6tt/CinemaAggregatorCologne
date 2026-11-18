@@ -53,7 +53,9 @@ main { max-width: 62rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
 
 table.grid {
   width: 100%;
-  border-collapse: collapse;
+  /* collapse-mode borders slide out from under sticky cells */
+  border-collapse: separate;
+  border-spacing: 0;
 }
 
 table.grid th {
@@ -80,12 +82,26 @@ table.grid thead th.time-col {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   width: 1%;
+  background: var(--bg);
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  border-right: 1px solid #322c42;
 }
 
-table.grid tbody tr:nth-child(odd) td:not(.empty) { background: var(--card); }
+/* Stripe entire rows, not just filled cells; the sticky time column needs
+   its own opaque override to match the row it sits in. */
+table.grid tbody tr:nth-child(odd) td,
+table.grid tbody tr:nth-child(odd) th.time-col { background: var(--card); }
 
 .film a { color: var(--fg); text-decoration: none; }
 .film a:hover { text-decoration: underline; }
+
+.film-meta {
+  display: block;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
 
 .visually-hidden {
   position: absolute;
