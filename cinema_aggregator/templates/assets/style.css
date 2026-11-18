@@ -49,7 +49,12 @@ main { max-width: 62rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
 .day-list a:hover { color: var(--accent); }
 
 /* Day grid: screening times as rows, cinemas as columns. */
-.grid-wrap { overflow-x: auto; margin-top: 1rem; }
+.grid-wrap {
+  overflow-x: auto;
+  margin-top: 1rem;
+  /* keep horizontal swipes inside the grid instead of scrolling the page */
+  overscroll-behavior-x: contain;
+}
 
 table.grid {
   width: 100%;
@@ -94,8 +99,34 @@ table.grid thead th.time-col {
 table.grid tbody tr:nth-child(odd) td,
 table.grid tbody tr:nth-child(odd) th.time-col { background: var(--card); }
 
-.film a { color: var(--fg); text-decoration: none; }
+/* Larger tap target for the title link inside dense grid cells. */
+.film a { color: var(--fg); text-decoration: none; padding: 0.15rem 0; }
 .film a:hover { text-decoration: underline; }
+
+/* "older films" filter: build-time class on 2010+ films, toggled by filter.js;
+   films without a known release year stay visible */
+body.only-old .film.film-new { display: none; }
+
+.film-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0 0.25rem;
+}
+
+.filter-btn {
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid #322c42;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.filter-btn:hover { color: var(--fg); }
+.filter-btn[aria-pressed="true"] { background: var(--card); color: var(--fg); }
 
 .film-meta {
   display: block;
@@ -117,4 +148,24 @@ footer {
   color: var(--muted);
   font-size: 0.85rem;
   padding: 1rem 0 2rem;
+}
+
+/* Phones: tighten spacing and lower the cinema-column floor so the grid
+   needs less horizontal scrolling; the sticky time column keeps rows
+   readable while swiping. */
+@media (max-width: 640px) {
+  .site-header { padding: 1rem 1rem 0; }
+  .site-title { font-size: 1.2rem; }
+  main { padding: 1rem 0.5rem 2.5rem; }
+
+  .tab { padding: 0.45rem 0.8rem; }
+
+  table.grid th { padding: 0.45rem 0.5rem; font-size: 0.75rem; letter-spacing: 0.04em; }
+  table.grid td { padding: 0.4rem 0.5rem; min-width: 7rem; }
+
+  .film { font-size: 0.9rem; }
+  .film-meta { font-size: 0.72rem; }
+
+  .film-filter { gap: 0.4rem; }
+  .filter-btn { padding: 0.4rem 0.75rem; }
 }

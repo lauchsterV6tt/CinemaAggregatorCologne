@@ -5,6 +5,10 @@
   {% if not page.rows %}
     <p>Heute keine Vorstellungen.</p>
   {% else %}
+  <div class="film-filter" role="group" aria-label="Filme filtern">
+    <button type="button" class="filter-btn" data-mode="all" aria-pressed="true">Show All Films</button>
+    <button type="button" class="filter-btn" data-mode="old" aria-pressed="false">Show only older Films</button>
+  </div>
   <div class="grid-wrap">
     <table class="grid">
       <thead>
@@ -22,7 +26,7 @@
           {% for cell in row.cells %}
             <td class="{% if not cell %}empty{% endif %}">
               {% for screening in cell %}
-                <div class="film">
+                <div class="film{% if screening.release_year and screening.release_year | int >= 2010 %} film-new{% endif %}">
                   {% if screening.detail_url %}
                     <a href="{{ screening.detail_url }}">{{ screening.title }}</a>
                   {% else %}

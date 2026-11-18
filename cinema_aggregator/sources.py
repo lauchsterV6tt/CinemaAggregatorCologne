@@ -31,6 +31,9 @@ class Source:
     month_names: tuple[str, ...] = ()
     # Dates scraped without a year ("17.11.") get the next upcoming year.
     yearless_dates: bool = False
+    # Static detail URL for every screening of this source, for sites without
+    # usable per-film links (overrides anything a scraper found).
+    detail_url: str | None = None
     # "kinoheld" scraper: GraphQL endpoint, cinema id and URL slug for links.
     api_url: str | None = None
     cinema_id: str | None = None
@@ -102,6 +105,10 @@ def _parse_source(key: str, raw: dict) -> Source:
     if month_names and len(month_names) != 12:
         raise ConfigError(f"source '{key}': month_names must list all 12 months")
 
+    detail_url = raw.get("detail_url")
+    if detail_url and not str(detail_url).startswith(("http://", "https://")):
+        raise ConfigError(f"source '{key}': detail_url must be an absolute http(s) URL")
+
     return Source(
         key=key,
         name=raw["name"],
@@ -116,6 +123,7 @@ def _parse_source(key: str, raw: dict) -> Source:
         day_pattern=raw.get("day_pattern"),
         month_names=month_names,
         yearless_dates=bool(raw.get("yearless_dates")),
+        detail_url=raw.get("detail_url"),
         api_url=raw.get("api_url"),
         cinema_id=raw.get("cinema_id"),
         cinema_path=raw.get("cinema_path"),

@@ -11,6 +11,7 @@ from cinema_aggregator.films import (
     FilmInfo,
     FilmMetaStore,
     TmdbClient,
+    comparable_title,
     enrich_screenings,
     normalize_title,
 )
@@ -81,13 +82,13 @@ def test_normalize_title_strips_tags_case_and_punctuation():
 def test_enrich_applies_cache_without_network(tmp_path):
     cache = tmp_path / "film_meta.json"
     store = FilmMetaStore(cache)
-    store.put("bonnie clyde", FilmInfo("Bonnie and Clyde", "1967-10-05"))
+    store.put("m eine stadt sucht einen mörder", FilmInfo("M", "1931-05-11"))
     store.put("strange harvest", FilmInfo("Strange Harvest", "2025-02-11"))
     store.save()
 
     found = enrich_screenings(
         [
-            _screening("Bonnie & Clyde (OV)"),
+            _screening("M – Eine Stadt sucht einen Mörder (OV)"),
             _screening("STRANGE HARVEST (OmU)",
                        detail_url="https://www.lichtspiele-kalk.de/filme/strange-harvest-2025/"),
         ],
@@ -95,11 +96,52 @@ def test_enrich_applies_cache_without_network(tmp_path):
         api_key="test-key",
         session=FakeSession([FakeResponse(status_code=500)]),
     )
-    # original differs from the scraped German title -> shown; identical -> hidden
-    assert found[0].original_title == "Bonnie and Clyde"
-    assert found[0].release_year == "1967"
+    # original differs from the scraped German title -> shown
+    assert found[0].original_title == "M"
+    assert found[0].release_year == "1931"
+    # identical apart from the language tag -> hidden
     assert found[1].original_title is None
     assert found[1].release_year == "2025"
+
+
+def test_comparable_title_folds_qualifiers_connectors_punctuation_accents():
+    assert comparable_title("Bonnie & Clyde") == comparable_title("Bonnie and Clyde")
+    assert comparable_title("Bonnie und Clyde") == comparable_title("Bonnie & Clyde")
+    # qualifier parentheticals with a year are not part of the title
+    assert comparable_title("Die Feuerzangenbowle (1944, Helmut Weiss)") == \
+        comparable_title("Die Feuerzangenbowle")
+    assert comparable_title("M (1931)") == comparable_title("M")
+    # punctuation, whitespace and accents fold away
+    assert comparable_title("Re-Animator!") == comparable_title("re animator")
+    assert comparable_title("Rückkehr") == comparable_title("Rueckkehr")
+    assert comparable_title("Amélie") == comparable_title("Amelie")
+    # genuinely different titles still compare unequal
+    assert comparable_title("Killers of the Flower Moon") != \
+        comparable_title("Killers of the Kosher Nostra")
+
+
+def test_original_title_hidden_when_only_qualifiers_differ(tmp_path):
+    cache = tmp_path / "film_meta.json"
+    store = FilmMetaStore(cache)
+    store.put("bonnie clyde", FilmInfo("Bonnie and Clyde", "1967-10-05"))
+    store.put("die feuerzangenbowle 1944 helmut weiss",
+              FilmInfo("Die Feuerzangenbowle", "1944-05-11"))
+    store.save()
+
+    found = enrich_screenings(
+        [
+            _screening("Bonnie & Clyde (OV)"),
+            _screening("Die Feuerzangenbowle (1944, Helmut Weiss)"),
+        ],
+        cache_path=cache,
+        api_key="test-key",
+        session=FakeSession([FakeResponse(status_code=500)]),
+    )
+    # dropped: & vs "and", the year/director qualifier
+    assert found[0].original_title is None
+    assert found[0].release_year == "1967"
+    assert found[1].original_title is None
+    assert found[1].release_year == "1944"
 
 
 def test_unknown_titles_looked_up_once_then_cached(tmp_path):

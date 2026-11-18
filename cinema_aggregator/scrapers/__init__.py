@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 import requests
 
 from ..models import Screening
@@ -18,9 +20,19 @@ SCRAPERS = {
 }
 
 
+def with_static_detail_url(
+    screenings: list[Screening], source: Source
+) -> list[Screening]:
+    """Apply the source's configured detail_url to every screening (sites
+    without usable per-film links)."""
+    if not source.detail_url:
+        return screenings
+    return [replace(s, detail_url=source.detail_url) for s in screenings]
+
+
 def scrape_source(source: Source, session: requests.Session | None = None) -> list[Screening]:
     scraper = SCRAPERS[source.scraper]
-    return scraper(source, session)
+    return with_static_detail_url(scraper(source, session), source)
 
 
 def scrape_all(config: Config, session: requests.Session | None = None) -> list[Screening]:

@@ -116,6 +116,7 @@ def build_site(
 
     out_dir.mkdir(parents=True, exist_ok=True)
     shutil.copy2(ASSETS_DIR / "style.css", out_dir / "style.css")
+    shutil.copy2(ASSETS_DIR / "filter.js", out_dir / "filter.js")
     return out_dir
 
 

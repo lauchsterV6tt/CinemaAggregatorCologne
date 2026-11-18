@@ -84,7 +84,10 @@ date = ".showing-date"
 # Optional: combined date+time strings ("Mi., 18.11. 19:00 Uhr"); the regex
 # needs two capture groups (date, time)
 # when = "p.datum1"
-# when_pattern = '(\d{1,2}\.\d{1,2}\.)\s*(\d{1,2}:\d{2})\s*Uhr'
+# when_pattern = '(\d{1,2}\.\d{1,2}\.)\s*(\d{1,2}:\d{2})\s*Uhr'# Optional for any scraper: links every film title of this source to one
+# static URL (sites without usable per-film detail pages); overrides any
+# link a scraper found
+# detail_url = "https://mycinema.example.com/whatson"
 
 # Sites publishing the program as bold day headers plus "HH:MM Title"
 # lines (Filmpalette-style), with German month names by default:

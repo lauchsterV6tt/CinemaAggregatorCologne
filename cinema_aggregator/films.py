@@ -15,6 +15,7 @@ import os
 import random
 import re
 import time
+import unicodedata
 from dataclasses import dataclass, replace
 from pathlib import Path
 
@@ -37,7 +38,13 @@ NOT_FOUND = None
 
 # Caption tags like (OmU), (OV), (OmU+dB) — noise for cache keys and queries.
 _LANG_TAG = re.compile(r"\((?:OmU|OV|OmeU)\b[^)]*\)", re.IGNORECASE)
+# Qualifier groups containing a year, e.g. "(1944, Helmut Weiss)" — not part
+# of the title for display comparison.
+_QUALIFIER_PARENS = re.compile(r"\([^()]*\b(?:19|20)\d{2}\b[^()]*\)")
 _YEAR = re.compile(r"\b(?:19|20)\d{2}\b")
+
+# German umlauts fold onto their postal spelling; ß is handled by casefold.
+_UMLAUTS = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue"})
 
 
 @dataclass(frozen=True)
@@ -60,6 +67,23 @@ def normalize_title(title: str | None) -> str | None:
     cleaned = re.sub(r"[^\w\s]+", " ", cleaned.casefold())
     cleaned = re.sub(r"\s+", " ", cleaned).strip()
     return cleaned or None
+
+
+def comparable_title(title: str | None) -> str | None:
+    """Loose form used only to decide whether the original title equals the
+    scraped one: case-, tag-, qualifier-, punctuation- and accent-folded, and
+    treating the connectors & / and / und as interchangeable. Both sides go
+    through the same function, so any folding is symmetric by construction."""
+    if not title:
+        return None
+    cleaned = _LANG_TAG.sub(" ", title)
+    cleaned = _QUALIFIER_PARENS.sub(" ", cleaned)
+    cleaned = unicodedata.normalize("NFD", cleaned.casefold().translate(_UMLAUTS))
+    cleaned = "".join(ch for ch in cleaned if not unicodedata.combining(ch))
+    cleaned = re.sub(r"\s*&\s*", " and ", cleaned)
+    cleaned = re.sub(r"\b(?:and|und)\b", " ", cleaned)
+    cleaned = re.sub(r"[^0-9a-z]+", " ", cleaned)
+    return re.sub(r"\s+", " ", cleaned).strip() or None
 
 
 class FilmMetaStore:
@@ -247,7 +271,7 @@ def enrich_screenings(
             continue
         # Only show the original title when it differs from the scraped one.
         original = info.original_title
-        if original and normalize_title(original) == key:
+        if original and comparable_title(original) == comparable_title(screening.title):
             original = None
         if original or info.release_year:
             screening = replace(

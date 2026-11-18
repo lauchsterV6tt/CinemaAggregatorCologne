@@ -42,6 +42,38 @@ def test_load_real_config():
     assert filmhaus.yearless_dates is True
     assert filmhaus.selectors["group"].startswith('[class*=')
     assert config.sources[2].container == "p"
+    # sources without per-film detail pages link every title to one static URL
+    assert config.sources[2].detail_url == "http://www.filmpalette-koeln.de/spielplan.html"
+    assert config.sources[7].detail_url == "https://filmforumnrw.de/Programm"
+    assert config.sources[0].detail_url is None
+
+
+def test_static_detail_url_applied_to_all_screenings(monkeypatch):
+    from cinema_aggregator import scrapers
+
+    monkeypatch.setitem(
+        scrapers.SCRAPERS,
+        "text",
+        lambda source, session=None: [
+            Screening("Filmpalette Köln", "Film A", _tz(10)),
+            Screening("Filmpalette Köln", "Film B", _tz(20),
+                      detail_url="https://scraped.example/some-page"),
+        ],
+    )
+    source = load_config(PROJECT / "sources.toml").sources[2]
+    found = scrapers.scrape_source(source)
+    assert {s.detail_url for s in found} == \
+        {"http://www.filmpalette-koeln.de/spielplan.html"}
+
+
+def test_config_rejects_relative_detail_url(tmp_path):
+    bad = tmp_path / "bad.toml"
+    bad.write_text(
+        '[sources.x]\nname = "X"\nscraper = "text"\nurl = "https://x"\n'
+        'container = "p"\ndetail_url = "/programm"\n'
+    )
+    with pytest.raises(ConfigError, match="detail_url"):
+        load_config(bad)
 
 
 def test_config_missing_required_field(tmp_path):
@@ -162,6 +194,41 @@ def test_window_covers_seven_days(tmp_path):
 def test_past_days_are_not_built(tmp_path):
     out = build_site(_screenings(), tmp_path / "out", today=date(2026, 11, 22))
     assert not (tmp_path / "out" / "2026-11-20.html").exists()
+
+
+def test_older_films_filter_is_rendered(tmp_path):
+    from bs4 import BeautifulSoup
+
+    out = build_site(
+        [
+            Screening("A Cinema", "Old Film", _tz(10),
+                      release_year="1984", original_title="Parallel Film"),
+            Screening("A Cinema", "New Film", _tz(12), release_year="2024"),
+            Screening("B Cinema", "Unknown Year Film", _tz(14)),
+        ],
+        tmp_path / "out",
+        today=date(2026, 11, 20),
+    )
+    index = (tmp_path / "out" / "index.html").read_text(encoding="utf-8")
+    filter_group = BeautifulSoup(index, "html.parser").select_one(".film-filter")
+
+    buttons = filter_group.find_all("button", class_="filter-btn")
+    assert [b.get_text(strip=True) for b in buttons] == \
+        ["Show All Films", "Show only older Films"]
+    assert buttons[0]["aria-pressed"] == "true"  # default
+    assert buttons[1]["aria-pressed"] == "false"
+
+    films = BeautifulSoup(index, "html.parser").select("table.grid .film")
+    def classes_of(fragment):
+        return next(div.get("class", []) for div in films if fragment in div.get_text())
+    # only 2010+ films are tagged; unknown release years stay visible in the
+    # "older films" mode
+    assert "film-new" in classes_of("New Film")
+    assert "film-new" not in classes_of("Old Film")
+    assert "film-new" not in classes_of("Unknown Year Film")
+
+    assert (tmp_path / "out" / "filter.js").exists()
+    assert '<script src="filter.js" defer></script>' in index
 
 
 def test_cli_demo_build(tmp_path):

@@ -33,6 +33,8 @@
 #   Showtimes are read from the `datetime`/`data-start`/`data-date`
 #   attributes when present, otherwise from the element text using
 #   time_formats / date_formats (strptime patterns).
+#   Optional field for any scraper: `detail_url` links every screening of
+#   the source to one static URL (sites without usable per-film pages).
 #
 # scraper = "text"
 #   For programs published as bold day headers plus "HH:MM Title" lines.
@@ -70,6 +72,9 @@ url = "http://www.filmpalette-koeln.de/spielplan.html"
 timezone = "Europe/Berlin"
 container = "p" # program lines live in <p> blocks under the Spielplan heading
 time_formats = ["%H:%M"]
+# line-based program, no per-film detail pages: link every title to the Spielplan
+# (https serves a self-signed certificate, so plain http is the only working link)
+detail_url = "http://www.filmpalette-koeln.de/spielplan.html"
 
 [sources.odeon]
 # odeon-koeln.de embeds the Kinoheld ticketing widget and has no scrapeable
@@ -124,11 +129,13 @@ timezone = "Europe/Berlin"
 # Museums-plattform layout: per event, a date column (p.datum1 with the
 # combined "Mi., 18.11. 19:00 Uhr" string) and a sibling title column with
 # one or more h3.titelfilm headlines (context line + film). CSS-module
-# framework classes; no usable detail links (whatsapp share only).
+# framework classes; no usable detail links (whatsapp share only) — every
+# title links to the program overview instead.
 name = "Filmforum NRW"
 scraper = "css"
 url = "https://filmforumnrw.de/Programm"
 timezone = "Europe/Berlin"
+detail_url = "https://filmforumnrw.de/Programm"
 yearless_dates = true
 date_formats = ["%d.%m.", "%d.%m.%Y"]
 time_formats = ["%H:%M Uhr", "%H:%M"]
