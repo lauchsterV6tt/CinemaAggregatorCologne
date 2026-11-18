@@ -105,14 +105,15 @@ def _to_screening(event: dict, name: str, tz_name: str | None, base_url: str, id
     if not title:
         return None
 
-    location = _resolve(_first(event.get("location")), id_map)
-    location_name = (location or {}).get("name") or name
+    # The configured source name is authoritative for column labels; embedded
+    # location names vary in spelling ("OFF Broadway", ascii-only variants).
+    offers = _resolve(_first(event.get("offers")), id_map) or {}
 
     return Screening(
-        cinema=str(location_name),
+        cinema=str(name),
         title=title,
         start=localize(start, tz_name) if start else None,
-        detail_url=absolutize(event.get("url"), base_url),
+        detail_url=absolutize(event.get("url") or offers.get("url"), base_url),
     )
 
 

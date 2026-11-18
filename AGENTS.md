@@ -25,7 +25,17 @@ Guidance for coding agents working in this repository.
     - `jsonld` — schema.org JSON-LD embedded in the page.
     - `css` — CSS-selector driven HTML listings.
     - `text` — line-based programs (Filmpalette style).
-    - `kinoheld` — Kinoheld GraphQL API (ODEON Köln; no scrapeable page).
+    - `kinoheld` — Kinoheld GraphQL API (ODEON Köln and Cinenova; both sites
+      only embed the Kinoheld widget, no scrapeable program page).
+    - `traumathek` — traumathek.de plain-text event blocks (bold header
+      "Donnerstag 19.11. / 20:30 Uhr / …", presenter/series lines are noise).
+    - `filmclub` — filmclub-813.de "DEMNÄCHST" bulletin paragraphs
+      ("Samstag, 21.11.2026 – 19:15 Uhr c.t." header, italic series lines,
+      bold title lines; double features continue without a date and inherit
+      it; "c.t." (cum tempore) means the start is a quarter past the hour).
+    - jsonld scraper: the configured source `name` is authoritative for the
+      column label; embedded location names vary in spelling (Weißhaus
+      publishes ascii "Weisshaus Kino", Off Broadway "OFF Broadway").
   - `site.py` — renders the static site: day pages as a calendar grid
     (time rows × cinema columns), 7-day window, today = `index.html`
     ("Heute"), German tab titles like "Mi. 18.11.2026".
@@ -50,11 +60,17 @@ Guidance for coding agents working in this repository.
   way.
 - Anything user-facing on the site is German ("Heute", `Mi. 18.11.2026`,
   `Stand: …` footer); code identifiers stay English.
+- Times vary in format per site: some write "21:30", others "21.30 Uhr" —
+  that is handled with per-source `time_formats`, not by scraping code.
+- Demo fixtures are trimmed real pages/responses in `demo_data/`; keep them
+  small (kalk keeps its TablePress tables only, metropolis 8 events).
 
 ## Gotchas
 
 - `python` and `.venv/bin/python` outside `uv run` are unavailable in this
   environment — always go through `uv run python`.
+- bs4 4.15 removed `Tag.matches()`; match a single tag against a selector
+  with `soupsieve.match(selector, tag)` instead (see `scrapers/css.py`).
 - The Filmpalette site publishes its 9-day program **twice**; the text
   scraper dedupes by (day, start, title). Preserve that dedupe when touching
   `scrapers/text.py`.

@@ -47,3 +47,69 @@ def test_unique_days_present():
     days = {s.day for s in found}
     assert datetime(2026, 11, 19, tzinfo=timezone.utc).date() in days
     assert len(days) >= 4
+
+
+# --- Metropolis Köln (top-level ScreeningEvent array, offers carry the URL) ---
+
+def _metropolis_html() -> str:
+    return (resources.files("cinema_aggregator.demo_data") / "metropolis.html").read_text(
+        encoding="utf-8"
+    )
+
+
+def test_metropolis_extracts_screenings():
+    found = jsonld.parse_screenings(
+        _metropolis_html(), "https://metropolis-koeln.de/programm",
+        "Metropolis", "Europe/Berlin",
+    )
+    assert len(found) == 8
+    assert all(s.title for s in found)
+    assert all(s.start is not None for s in found)
+
+
+def test_metropolis_offer_url_becomes_detail_link():
+    found = jsonld.parse_screenings(
+        _metropolis_html(), "https://metropolis-koeln.de/programm",
+        "Metropolis", "Europe/Berlin",
+    )
+    peppa = [s for s in found if "Peppa" in (s.title or "")]
+    assert peppa and all(
+        (s.detail_url or "").startswith("https://metropolis-koeln.de/programm/film/")
+        for s in peppa
+    )
+
+
+# --- Weißhaus Kino (single ld+json script with a ScreeningEvent array) ---
+
+def _weisshaus_html() -> str:
+    return (resources.files("cinema_aggregator.demo_data") / "weisshaus.html").read_text(
+        encoding="utf-8"
+    )
+
+
+def _weisshaus_screenings():
+    return jsonld.parse_screenings(
+        _weisshaus_html(), "https://www.weisshaus-kino.de/programm",
+        "Weißhaus Kino", "Europe/Berlin",
+    )
+
+
+def test_weisshaus_extracts_screenings():
+    found = _weisshaus_screenings()
+    assert len(found) == 10
+    assert all(s.title for s in found)
+    assert all(s.start is not None for s in found)
+
+
+def test_weisshaus_format_suffixes_are_stripped():
+    titles = [s.title for s in _weisshaus_screenings()]
+    assert "Wild Horse Nine" in titles
+    assert "Wild Horse Nine 2D" not in titles
+
+
+def test_weisshaus_detail_links():
+    links = [s.detail_url for s in _weisshaus_screenings()]
+    assert links and all(
+        (l or "").startswith("https://www.weisshaus-kino.de/detail/")
+        for l in links
+    )

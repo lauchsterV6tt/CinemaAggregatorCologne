@@ -12,7 +12,13 @@ import datetime as _dt
 import re
 
 _FLOOR_YEAR = 1970
-_WEEKDAY_PREFIX = re.compile(r"^[\wäöüÄÖÜß]+,\s+")
+# German weekday as leading prefix, with or without punctuation after it
+# ("Freitag, 20.11.", "Di 17.11.", "Mi., 18.11.").
+_WEEKDAY_PREFIX = re.compile(
+    r"^(?:Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag|"
+    r"Mo|Di|Mi|Do|Fr|Sa|So)[.,]{0,2}\s+",
+    re.IGNORECASE,
+)
 
 
 def month_lookup(month_names: tuple[str, ...]) -> dict[str, str]:

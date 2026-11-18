@@ -52,6 +52,19 @@ date = ".showing-date"
 # Optional: date on a surrounding day block, inherited by its items
 # group = "div.day"
 # date  = "h2.day-date"
+# Optional: drop noise elements (e.g. italic commentary) from the title
+# title_exclude = "em"
+# Optional: prefer a specific anchor (e.g. booking) linked within the item
+# link = "a[href*='kinoheld']"
+# Optional: two-column layouts — the title lives in the item's following
+# sibling(s) matching this selector
+# next = "div.col-md-8"
+# Optional: join all title matches in the scope instead of taking the first
+# title_all = true
+# Optional: combined date+time strings ("Mi., 18.11. 19:00 Uhr"); the regex
+# needs two capture groups (date, time)
+# when = "p.datum1"
+# when_pattern = '(\d{1,2}\.\d{1,2}\.)\s*(\d{1,2}:\d{2})\s*Uhr'
 
 # Sites publishing the program as bold day headers plus "HH:MM Title"
 # lines (Filmpalette-style), with German month names by default:
@@ -73,6 +86,17 @@ cinema_id = "1018"                                  # required
 cinema_path = "kino-koeln/odeon-lichtspieltheater-koeln"  # for booking links
 # api_url = "https://next-live.kinoheld.de/graphql"  # default endpoint
 # days = 14                                         # days of program requested
+
+# Bulletin-style text widgets (filmclub-813.de's "DEMNÄCHST"): paragraphs
+# starting with "Samstag, 21.11.2026 – 19:15 Uhr c.t.", italics for series
+# names, bold lines for the film title. Double features continue without a
+# date and inherit it; "c.t." (cum tempore) shifts the start by +15 min.
+[sources.bulletin-cinema]
+name = "Bulletin Cinema"
+scraper = "filmclub"
+url = "https://bulletin.example.com/der-filmclub/"
+timezone = "Europe/Berlin"
+container = "div.textwidget"                        # required
 ```
 
 Showtimes are read from `datetime`/`data-start`/`data-date` attributes when
@@ -83,6 +107,13 @@ aborts a build.
 
 Currently configured: [Off Broadway](https://www.off-broadway.de/programm),
 [Filmhaus Köln](https://filmhaus-koeln.de/kalender),
-[Filmpalette Köln](http://www.filmpalette-koeln.de/spielplan.html) and
+[Filmpalette Köln](http://www.filmpalette-koeln.de/spielplan.html),
 [ODEON Lichtspieltheater Köln](https://www.odeon-koeln.de) (via the Kinoheld
-GraphQL API).
+GraphQL API), [Lichtspiele Kalk](https://www.lichtspiele-kalk.de/programm/),
+[Metropolis](https://metropolis-koeln.de/programm),
+[Traumathek](https://www.traumathek.de/ic/page/806/veranstaltungen-aktuell.html),
+[Filmforum NRW](https://filmforumnrw.de/Programm),
+[Filmclub 813](https://filmclub-813.de/der-filmclub/),
+[Weißhaus Kino](https://www.weisshaus-kino.de/programm) and
+[Cinenova](https://www.cinenova.de/#kinoprogramm) (via the Kinoheld GraphQL
+API, like ODEON).

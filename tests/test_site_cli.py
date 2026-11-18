@@ -35,7 +35,8 @@ def _screenings() -> list[Screening]:
 def test_load_real_config():
     config = load_config(PROJECT / "sources.toml")
     assert [s.key for s in config.sources] == [
-        "off-broadway", "filmhaus", "filmpalette", "odeon",
+        "off-broadway", "filmhaus", "filmpalette", "odeon", "kalk", "metropolis",
+        "traumathek", "filmforum", "filmclub", "weisshaus", "cinenova",
     ]
     filmhaus = config.sources[1]
     assert filmhaus.yearless_dates is True
@@ -54,6 +55,14 @@ def test_config_unknown_scraper(tmp_path):
     bad = tmp_path / "bad.toml"
     bad.write_text('[sources.x]\nname = "X"\nscraper = "regex"\nurl = "https://x"\n')
     with pytest.raises(ConfigError, match="unknown scraper"):
+        load_config(bad)
+
+
+def test_config_filmclub_requires_container(tmp_path):
+    bad = tmp_path / "bad.toml"
+    write_bad = '[sources.x]\nname = "X"\nscraper = "filmclub"\nurl = "https://x"\n'
+    bad.write_text(write_bad)
+    with pytest.raises(ConfigError, match="container"):
         load_config(bad)
 
 
@@ -156,11 +165,17 @@ def test_past_days_are_not_built(tmp_path):
 
 
 def test_cli_demo_build(tmp_path):
+    import re
+
     code = cli_main(
         ["build", "--demo", "-c", str(PROJECT / "sources.toml"), "-o", str(tmp_path / "site")]
     )
     assert code == 0
     index = (tmp_path / "site" / "index.html").read_text(encoding="utf-8")
     assert "<h1>Heute</h1>" in index
-    # fixtures cover November 17–18 and 19–25, 2026
-    assert (tmp_path / "site" / "2026-11-18.html").exists()
+    # fixtures span several days; every date tab that is rendered must exist
+    # on disk (the fixture window must cover at least one future day)
+    tabs = re.findall(r'<a href="([^"]+)" class="tab', index)
+    assert len(tabs) > 1
+    for target in tabs:
+        assert (tmp_path / "site" / target).exists()

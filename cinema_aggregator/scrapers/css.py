@@ -6,6 +6,16 @@ Without `group`, each item carries its own date via data attributes or an
 in-item `date` selector. Dates without a year ("17.11.") resolve to the
 next upcoming occurrence when `yearless_dates = true`; `month_names`
 (unused here, see the text scraper) map localised month names.
+Optional `selectors.title_exclude` removes noise elements (e.g. italic
+commentary) from the title before reading its text; optional
+`selectors.link` picks the detail anchor to follow (e.g. a booking link
+next to the title) instead of the item's first anchor.
+Optional `selectors.next` widens the search scope to the item's following
+siblings matching that selector (for two-column layouts where the item
+holds the date and the next sibling the film). With `selectors.title_all`,
+all title matches inside the scope are joined; `selectors.when` plus
+`selectors.when_pattern` read a combined date+time string (e.g.
+"Mi., 18.11.  small 19:00 Uhr") — capture groups (date, time).
 """
 
 from __future__ import annotations
@@ -14,6 +24,7 @@ import re
 from datetime import date, datetime
 from typing import TYPE_CHECKING
 
+import soupsieve
 from bs4 import BeautifulSoup, Tag
 
 from ..models import Screening, absolutize, localize
@@ -60,26 +71,67 @@ def _group_date(group, base: dict, source: Source, today) -> date | None:
 def _screenings_from_item(
     item: Tag, base: dict, source: Source, group_date: date | None, today
 ) -> list[Screening]:
-    title_node = item.select_one(base["title"])
-    if not title_node:
-        return []
-    title = _clean_text(title_node.get_text())
+    scopes = [item, *_next_scopes(item, base)]
+    title = _title_text(scopes, base)
     if not title:
         return []
 
     item_date = group_date or _item_date(item, base, source, today)
-    detail_url = absolutize(_link_target(title_node, item), source.url)
+    detail_url = absolutize(_link_target(scopes, base), source.url)
 
-    starts = [
-        start
-        for time_node in item.select(base["time"])
-        if (start := _node_datetime(time_node, item, item_date, source, today))
-    ]
-    if starts:
-        return [
-            Screening(source.name, title, start, detail_url) for start in starts
+    when = _when_datetime(scopes, base, source, today)
+    starts: list[datetime] = []
+    if when is not None:
+        starts.append(when)
+    else:
+        nodes = [node for scope in scopes for node in scope.select(base["time"])]
+        starts = [
+            start
+            for node in nodes
+            if (start := _node_datetime(node, item, item_date, source, today))
         ]
+    if starts:
+        return [Screening(source.name, title, start, detail_url) for start in starts]
     return [Screening(source.name, title, None, detail_url)]
+
+
+def _next_scopes(item: Tag, base: dict) -> list[Tag]:
+    """Following siblings matching selectors.next, until the first gap."""
+    if not base.get("next"):
+        return []
+    scopes: list[Tag] = []
+    for sibling in item.next_siblings:
+        if isinstance(sibling, Tag):
+            if soupsieve.match(base["next"], sibling):
+                scopes.append(sibling)
+            else:
+                break
+    return scopes
+
+
+def _title_text(scopes: list[Tag], base: dict) -> str | None:
+    nodes = _title_nodes(scopes, base)
+    if not nodes:
+        return None
+    texts = []
+    for node in nodes:
+        if base.get("title_exclude"):
+            for noise in node.select(base["title_exclude"]):
+                noise.decompose()
+        text = _clean_text(node.get_text())
+        if text:
+            texts.append(text)
+    return " – ".join(texts) or None
+
+
+def _title_nodes(scopes: list[Tag], base: dict) -> list[Tag]:
+    if base.get("title_all"):
+        return [node for scope in scopes for node in scope.select(base["title"])]
+    for scope in scopes:
+        node = scope.select_one(base["title"])
+        if node:
+            return [node]
+    return []
 
 
 def _item_date(item: Tag, base: dict, source: Source, today) -> date | None:
@@ -159,11 +211,45 @@ def _parse_iso(raw: str) -> datetime | None:
         return None
 
 
-def _link_target(title_node: Tag, item: Tag) -> str | None:
-    if title_node.name == "a":
-        return title_node.get("href")
-    anchor = title_node.find("a") or item.find("a")
-    return anchor.get("href") if anchor else None
+def _when_datetime(scopes: list[Tag], base: dict, source: Source, today) -> datetime | None:
+    """Optional selectors.when + when_pattern: a combined date+time string.
+
+    The pattern's capture groups are (date, time); the date is parsed with
+    the configured date formats (including yearless resolution), the time
+    with the time formats.
+    """
+    if not (base.get("when") and base.get("when_pattern")):
+        return None
+    for scope in scopes:
+        node = scope.select_one(base["when"])
+        if node is None:
+            continue
+        match = re.search(base["when_pattern"], _clean_text(node.get_text()) or "")
+        if not match:
+            continue
+        parsed_date = parse_date(
+            match.group(1), source.date_formats, None, source.yearless_dates, today
+        )
+        parsed_time = _parse_time(match.group(2), source.time_formats)
+        if parsed_date and parsed_time:
+            return localize(datetime.combine(parsed_date, parsed_time), source.timezone)
+    return None
+
+
+def _link_target(scopes: list[Tag], base: dict) -> str | None:
+    # With an explicit link selector (e.g. a booking link), that selector is
+    # the only source — no fallback to arbitrary anchors (share links etc.).
+    if base.get("link"):
+        for scope in scopes:
+            anchor = scope.select_one(base["link"])
+            if anchor and anchor.get("href"):
+                return anchor.get("href")
+        return None
+    for scope in scopes:
+        for anchor in scope.find_all("a"):
+            if anchor.get("href"):
+                return anchor.get("href")
+    return None
 
 
 def _clean_text(value: str | None) -> str | None:

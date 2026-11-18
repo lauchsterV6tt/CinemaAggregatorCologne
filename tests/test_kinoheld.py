@@ -149,3 +149,48 @@ def test_real_config_has_odeon():
     odeon = [s for s in config.sources if s.key == "odeon"][0]
     assert odeon.cinema_id == "1018"
     assert odeon.cinema_path == "kino-koeln/odeon-lichtspieltheater-koeln"
+
+
+# --- Cinenova (same eframe widget, cinema id 255) ---
+
+def _cinenova_payload() -> dict:
+    return json.loads(
+        (resources.files("cinema_aggregator.demo_data") / "cinenova.json").read_text(
+            encoding="utf-8"
+        )
+    )
+
+
+def _cinenova_source() -> Source:
+    return Source(
+        key="cinenova",
+        name="Cinenova",
+        scraper="kinoheld",
+        url="https://www.cinenova.de/",
+        timezone="Europe/Berlin",
+        cinema_id="255",
+        cinema_path="kino-koeln/cinenova-kino-koeln",
+    )
+
+
+def test_cinenova_parses_recorded_response():
+    found = kinoheld.parse_screenings(_cinenova_payload(), _cinenova_source())
+    assert len(found) == 35
+    assert all(s.cinema == "Cinenova" for s in found)
+    assert all(s.start is not None and s.detail_url for s in found)
+
+
+def test_cinenova_detail_links():
+    for s in kinoheld.parse_screenings(_cinenova_payload(), _cinenova_source()):
+        assert s.detail_url.startswith(
+            "https://www.kinoheld.de/kino-koeln/cinenova-kino-koeln/vorstellung/"
+        )
+
+
+def test_real_config_has_cinenova():
+    from pathlib import Path
+
+    config = load_config(Path(__file__).parent.parent / "sources.toml")
+    cinenova = [s for s in config.sources if s.key == "cinenova"][0]
+    assert cinenova.cinema_id == "255"
+    assert cinenova.cinema_path == "kino-koeln/cinenova-kino-koeln"

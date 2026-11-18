@@ -7,6 +7,18 @@
 #     cinema_path = "{city}/{cinema}" slug used to build booking links
 #     days        = how many days of program to request (default 14)
 #
+# scraper = "traumathek"
+#   For traumathek.de's plain-text event blocks (bold header line
+#   "Donnerstag 19.11. / 20:30 Uhr / Studio Argento" followed by bold
+#   presenter ("… präsentiert:"), series ("Reihe …") and title lines).
+#
+# scraper = "filmclub"
+#   For filmclub-813.de's "DEMNÄCHST" widget: paragraphs starting with
+#   "Donnerstag, 19.11.2026 – 20 Uhr c.t." followed by italic series names
+#   and bold title lines (double features continue without a date and
+#   inherit it; "c.t." means the screening starts a quarter past the hour).
+#     container = CSS selector of the widget (required)
+#
 # scraper = "jsonld"
 #   For sites embedding schema.org JSON-LD (ScreeningEvent / Movie). No
 #   selectors needed — works as-is on most modern cinema platforms.
@@ -68,3 +80,93 @@ url = "https://www.odeon-koeln.de"
 timezone = "Europe/Berlin"
 cinema_id = "1018"
 cinema_path = "kino-koeln/odeon-lichtspieltheater-koeln"
+
+[sources.kalk]
+# TablePress tables, one per day: thead holds a yearless "Di 17.11.", rows
+# hold "16.00 Uhr" + film (with italic commentary) + kinoheld booking link.
+name = "Lichtspiele Kalk"
+scraper = "css"
+url = "https://www.lichtspiele-kalk.de/programm/"
+timezone = "Europe/Berlin"
+yearless_dates = true
+date_formats = ["%d.%m.", "%d.%m.%Y"]
+time_formats = ["%H:%M Uhr", "%H.%M Uhr", "%H:%M", "%H.%M"]
+
+[sources.kalk.selectors]
+group = "table.tablepress"
+date = "thead th"
+item = "tbody tr"
+title = "td.column-3"
+time = "td.column-1"
+title_exclude = "em"
+link = "a[href*='kinoheld']"
+
+[sources.metropolis]
+# Standard schema.org ScreeningEvents embedded in the page.
+name = "Metropolis"
+scraper = "jsonld"
+url = "https://metropolis-koeln.de/programm"
+timezone = "Europe/Berlin"
+
+[sources.traumathek]
+# Plain-text event blocks (scraper type "traumathek"): bold header line
+# "Donnerstag 19.11. / 20:30 Uhr / Studio Argento", then presenter/series
+# bold lines, then the film title in bold lines. Times are yearless and
+# resolve to the next upcoming date.
+name = "Traumathek"
+scraper = "traumathek"
+url = "https://www.traumathek.de/ic/page/806/veranstaltungen-aktuell.html"
+timezone = "Europe/Berlin"
+
+[sources.filmforum]
+# Museums-plattform layout: per event, a date column (p.datum1 with the
+# combined "Mi., 18.11. 19:00 Uhr" string) and a sibling title column with
+# one or more h3.titelfilm headlines (context line + film). CSS-module
+# framework classes; no usable detail links (whatsapp share only).
+name = "Filmforum NRW"
+scraper = "css"
+url = "https://filmforumnrw.de/Programm"
+timezone = "Europe/Berlin"
+yearless_dates = true
+date_formats = ["%d.%m.", "%d.%m.%Y"]
+time_formats = ["%H:%M Uhr", "%H:%M"]
+
+[sources.filmforum.selectors]
+item = "div.row.programm div.col-md-4:has(p.datum1)"
+next = "div.col-md-8"
+title = "h3.titelfilm"
+title_all = true
+when = "p.datum1"
+when_pattern = '(\d{1,2}\.\d{1,2}\.)\s*(\d{1,2}:\d{2})\s*Uhr'
+time = "p.datum1 small"
+link = "a[href^='https://filmforumnrw.de/termin.aspx']"
+
+[sources.filmclub]
+# Bulletin-style "DEMNÄCHST" text widget (scraper type "filmclub"): each
+# paragraph opens with "Samstag, 21.11.2026 – 19:15 Uhr c.t.", italics mark
+# series names, bold lines the film title. Double features continue in a
+# second paragraph without a date and inherit it; bold+italic price notes
+# ("Double Feature: 10 Euro / 8,13 Euro") are skipped. No detail links.
+name = "Filmclub 813"
+scraper = "filmclub"
+url = "https://filmclub-813.de/der-filmclub/"
+timezone = "Europe/Berlin"
+container = "div.textwidget"
+
+[sources.weisshaus]
+# Standard schema.org ScreeningEvents embedded in the page (one ld+json
+# script with an array of all screenings).
+name = "Weißhaus Kino"
+scraper = "jsonld"
+url = "https://www.weisshaus-kino.de/programm"
+timezone = "Europe/Berlin"
+
+[sources.cinenova]
+# cinenova.de embeds the Kinoheld widget (eframe) on its #kinoprogramm
+# section; the program comes from Kinoheld's public GraphQL endpoint.
+name = "Cinenova"
+scraper = "kinoheld"
+url = "https://www.cinenova.de/"
+timezone = "Europe/Berlin"
+cinema_id = "255"
+cinema_path = "kino-koeln/cinenova-kino-koeln"

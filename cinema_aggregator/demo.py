@@ -11,9 +11,11 @@ from importlib import resources
 
 from .models import Screening  # noqa: F401
 from .scrapers import css as css_scraper
+from .scrapers import filmclub as filmclub_scraper
 from .scrapers import jsonld as jsonld_scraper
 from .scrapers import kinoheld as kinoheld_scraper
 from .scrapers import text as text_scraper
+from .scrapers import traumathek as traumathek_scraper
 from .sources import Config
 
 
@@ -36,6 +38,10 @@ def demo_screenings(config: Config, today: date | None = None) -> list[Screening
         elif source.scraper == "kinoheld":
             payload = json.loads(_fixture(source.key, ext="json"))
             found = kinoheld_scraper.parse_screenings(payload, source)
+        elif source.scraper == "traumathek":
+            found = traumathek_scraper.parse_screenings(_fixture(source.key), source, today)
+        elif source.scraper == "filmclub":
+            found = filmclub_scraper.parse_screenings(_fixture(source.key), source, today)
         else:
             found = css_scraper.parse_screenings(_fixture(source.key), source, today)
         screenings.extend(found)

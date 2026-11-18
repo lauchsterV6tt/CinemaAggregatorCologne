@@ -6,7 +6,7 @@ import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
 
-KNOWN_SCRAPERS = ("jsonld", "css", "text", "kinoheld")
+KNOWN_SCRAPERS = ("jsonld", "css", "text", "kinoheld", "traumathek", "filmclub")
 
 
 class ConfigError(ValueError):
@@ -74,11 +74,15 @@ def _parse_source(key: str, raw: dict) -> Source:
 
     if scraper == "css":
         selectors = raw.get("selectors") or {}
-        for required in ("item", "title", "time"):
+        for required in ("item", "title"):
             if not selectors.get(required):
                 raise ConfigError(
                     f"source '{key}': css scraper requires selectors.{required}"
                 )
+        if not selectors.get("time") and not selectors.get("when"):
+            raise ConfigError(
+                f"source '{key}': css scraper requires selectors.time (or selectors.when)"
+            )
     elif scraper == "text":
         selectors = {}
         if not raw.get("container"):
@@ -87,6 +91,10 @@ def _parse_source(key: str, raw: dict) -> Source:
         selectors = {}
         if not raw.get("cinema_id"):
             raise ConfigError(f"source '{key}': kinoheld scraper requires 'cinema_id'")
+    elif scraper == "filmclub":
+        selectors = {}
+        if not raw.get("container"):
+            raise ConfigError(f"source '{key}': filmclub scraper requires 'container'")
     else:
         selectors = {}
 

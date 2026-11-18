@@ -6,9 +6,16 @@ import requests
 
 from ..models import Screening
 from ..sources import Config, Source
-from . import css, jsonld, kinoheld, text
+from . import css, filmclub, jsonld, kinoheld, text, traumathek
 
-SCRAPERS = {"jsonld": jsonld.scrape, "css": css.scrape, "text": text.scrape, "kinoheld": kinoheld.scrape}
+SCRAPERS = {
+    "jsonld": jsonld.scrape,
+    "css": css.scrape,
+    "text": text.scrape,
+    "kinoheld": kinoheld.scrape,
+    "traumathek": traumathek.scrape,
+    "filmclub": filmclub.scrape,
+}
 
 
 def scrape_source(source: Source, session: requests.Session | None = None) -> list[Screening]:
