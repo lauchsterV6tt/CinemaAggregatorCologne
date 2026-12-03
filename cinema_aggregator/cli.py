@@ -33,6 +33,12 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="build from bundled fixture HTML instead of scraping live sites",
     )
+    build.add_argument(
+        "--report",
+        type=Path,
+        default=None,
+        help="write a JSON report with per-source scrape results to this path",
+    )
     args = parser.parse_args(argv)
 
     try:
@@ -48,10 +54,21 @@ def main(argv: list[str] | None = None) -> int:
         # demo builds are offline by contract: cache-only, never a TMDb lookup
         screenings = enrich_screenings(screenings, allow_network=False)
         print(f"demo mode: rendering {len(screenings)} fixture screenings")
+        stats: dict = {}
     else:
-        screenings = scrape_all(config)
+        stats = {}
+        screenings = scrape_all(config, stats=stats)
         print(f"scraped {len(screenings)} screenings from {len(config.sources)} source(s)")
         screenings = enrich_screenings(screenings)
+
+    if args.report:
+        import json
+
+        report = {"sources": stats, "total": len(screenings)}
+        args.report.write_text(
+            json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+        print(f"report written to {args.report}")
 
     out = build_site(screenings, args.out)
     print(f"site written to {out}/index.html")

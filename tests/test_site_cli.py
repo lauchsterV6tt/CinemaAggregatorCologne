@@ -237,6 +237,52 @@ def test_older_films_filter_is_rendered(tmp_path):
     assert '<script src="filter.js" defer></script>' in heute
 
 
+def test_scrape_all_records_per_source_stats(monkeypatch, tmp_path):
+    from cinema_aggregator import scrapers
+
+    monkeypatch.setitem(
+        scrapers.SCRAPERS,
+        "text",
+        lambda source, session=None: [
+            Screening(source.name, "Film", _tz(10)),
+            Screening(source.name, "Other Film", _tz(20)),
+        ],
+    )
+    config_path = tmp_path / "stats-test.toml"
+    config_path.write_text(
+        '[sources.one]\nname = "One"\nscraper = "text"\nurl = "https://one"\ncontainer = "p"\n'
+        '[sources.two]\nname = "Two"\nscraper = "text"\nurl = "https://two"\ncontainer = "p"\n'
+    )
+    config = load_config(config_path)
+
+    stats: dict = {}
+    found = scrapers.scrape_all(config, stats=stats)
+    assert len(found) == 4
+    assert stats == {
+        "one": {"screenings": 2},
+        "two": {"screenings": 2},
+    }
+
+    def boom(source, session=None):
+        raise RuntimeError("site down")
+
+    monkeypatch.setitem(scrapers.SCRAPERS, "text", boom)
+    stats = {}
+    scrapers.scrape_all(config, stats=stats)
+    assert stats["one"] == {"error": "site down"}
+
+
+def test_cli_demo_report_written(tmp_path):
+    report_path = tmp_path / "build_report.json"
+    code = cli_main(
+        ["build", "--demo", "-c", str(PROJECT / "sources.toml"),
+         "-o", str(tmp_path / "site"), "--report", str(report_path)]
+    )
+    assert code == 0
+    assert report_path.exists()
+    assert '"total"' in report_path.read_text(encoding="utf-8")
+
+
 def test_cli_demo_build(tmp_path):
     import re
 

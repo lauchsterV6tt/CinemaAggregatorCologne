@@ -35,9 +35,15 @@ def scrape_source(source: Source, session: requests.Session | None = None) -> li
     return with_static_detail_url(scraper(source, session), source)
 
 
-def scrape_all(config: Config, session: requests.Session | None = None) -> list[Screening]:
+def scrape_all(
+    config: Config,
+    session: requests.Session | None = None,
+    stats: dict | None = None,
+) -> list[Screening]:
     """Scrape every configured source; a failing source skips with a warning
-    rather than aborting the whole build."""
+    rather than aborting the whole build. When `stats` is given, per-source
+    outcome is recorded there: {"screenings": n} on success, {"error": msg}
+    on failure."""
     screenings: list[Screening] = []
     http = session or requests.Session()
     for source in config.sources:
@@ -45,6 +51,11 @@ def scrape_all(config: Config, session: requests.Session | None = None) -> list[
             found = scrape_source(source, http)
         except Exception as exc:  # noqa: BLE001 - one bad site must not kill the build
             print(f"warning: {source.name} ({source.url}): {exc}")
+            if stats is not None:
+                stats[source.key] = {"error": str(exc)}
             found = []
+        if stats is not None:
+            stats.setdefault(source.key, {"screenings": len(found)})
+        print(f"{source.name}: {len(found)} screening(s)")
         screenings.extend(found)
     return screenings
