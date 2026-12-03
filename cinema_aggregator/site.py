@@ -23,6 +23,10 @@ GERMAN_WEEKDAYS = ("Mo", "Di", "Mi", "Do", "Fr", "Sa", "So")
 TODAY_TITLE = "Heute"
 SITE_TITLE = "Lichtspielhaus Programm Köln"
 
+# index.html is the welcome page; today's schedule lives on its own page.
+START_FILENAME = "index.html"
+TODAY_FILENAME = "heute.html"
+
 
 def _day_title(day: date) -> str:
     """German-style compact date, e.g. "Mi. 18.11.2026"."""
@@ -76,7 +80,7 @@ def build_site(
             filename=f"{day.isoformat()}.html",
         )
 
-    # index.html serves today; its own dated page would duplicate it.
+    # index.html serves the welcome page; today's schedule is heute.html.
     upcoming = [
         day
         for day in sorted(by_day)
@@ -84,35 +88,34 @@ def build_site(
     ]
     pages = [_page(d) for d in upcoming]
 
-    out_dir.mkdir(parents=True, exist_ok=True)
-    keep = {page.filename for page in pages} | {"index.html"}
-    for stale in out_dir.glob("*.html"):
-        if stale.name not in keep:
-            stale.unlink()
-    for page in pages:
-        rendered = env.get_template("day.html").render(
-            ui=SITE_TITLE, title=page.title, page=page, pages=pages, current=page.filename
-        )
-        (out_dir / page.filename).write_text(rendered, encoding="utf-8")
-
-    # The start page is the current day's schedule, titled "Heute".
     cinemas, rows = _build_grid(by_day.get(today, []))
     today_page = DayPage(
         day=today,
         title=TODAY_TITLE,
         cinemas=cinemas,
         rows=rows,
-        filename="index.html",
+        filename=TODAY_FILENAME,
     )
-    index = env.get_template("day.html").render(
+    day_pages = [today_page, *pages]
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    keep = {page.filename for page in day_pages} | {START_FILENAME}
+    for stale in out_dir.glob("*.html"):
+        if stale.name not in keep:
+            stale.unlink()
+    for page in day_pages:
+        rendered = env.get_template("day.html").render(
+            ui=SITE_TITLE, title=page.title, page=page, pages=day_pages, current=page.filename
+        )
+        (out_dir / page.filename).write_text(rendered, encoding="utf-8")
+
+    start = env.get_template("start.html").render(
         ui=SITE_TITLE,
-        title=TODAY_TITLE,
-        page=today_page,
-        pages=pages,
-        current="index.html",
+        pages=day_pages,
+        current=START_FILENAME,
         generated_at=datetime.now(),
     )
-    (out_dir / "index.html").write_text(index, encoding="utf-8")
+    (out_dir / START_FILENAME).write_text(start, encoding="utf-8")
 
     out_dir.mkdir(parents=True, exist_ok=True)
     shutil.copy2(ASSETS_DIR / "style.css", out_dir / "style.css")

@@ -18,12 +18,13 @@ uv run python -m cinema_aggregator build --demo # build from bundled fixtures, n
 uv run pytest                                  # run tests
 ```
 
-The start page (`site/index.html`) shows the current day's schedule under the
-title "Heute"; the tab bar covers the following days in a compact German
-format (e.g. "Mi. 18.11.2026") up to 7 days total. Each day renders as a
-calendar grid with screening times as rows and cinemas as columns. Screenings
-without a parseable date are skipped. Deploy the `site/` directory anywhere
-static (GitHub Pages, Netlify, plain nginx).
+The start page (`site/index.html`) is a welcome page with notes about the
+project and serves as the site's entry point. The current day's schedule lives
+on `heute.html` under the title "Heute"; the tab bar covers the following days
+in a compact German format (e.g. "Mi. 18.11.2026") up to 7 days total. Each
+day renders as a calendar grid with screening times as rows and cinemas as
+columns. Screenings without a parseable date are skipped. Deploy the `site/`
+directory anywhere static (GitHub Pages, Netlify, plain nginx).
 
 ## Film metadata (release year, original title)
 

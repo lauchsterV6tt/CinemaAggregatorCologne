@@ -265,6 +265,6 @@ def test_meta_is_rendered_next_to_the_title(tmp_path):
         tmp_path / "out",
         today=date(2026, 11, 20),
     )
-    page = (tmp_path / "out" / "index.html").read_text(encoding="utf-8")
+    page = (tmp_path / "out" / "heute.html").read_text(encoding="utf-8")
     assert 'class="film-meta"' in page
     assert "1967" in page and "OT: Bonnie and Clyde" in page

@@ -11,7 +11,7 @@
   <header class="site-header">
     <a class="site-title" href="index.html">{{ ui }}</a>
     <nav class="tabs">
-      <a href="index.html" class="tab {% if current == 'index.html' %}active{% endif %}">Heute</a>
+      <a href="index.html" class="tab {% if current == 'index.html' %}active{% endif %}">Start</a>
       {% for page in pages %}
         <a href="{{ page.filename }}" class="tab {% if current == page.filename %}active{% endif %}">{{ page.title }}</a>
       {% endfor %}

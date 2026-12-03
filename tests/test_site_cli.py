@@ -137,17 +137,20 @@ def test_grouped_by_cinema(tmp_path):
 def test_undated_screenings_are_skipped(tmp_path):
     out = build_site(_screenings(), tmp_path / "out", today=date(2026, 11, 20))
     assert not (tmp_path / "out" / "unscheduled.html").exists()
-    index = (out / "index.html").read_text(encoding="utf-8")
-    assert "Undated Film" not in index
+    heute = (out / "heute.html").read_text(encoding="utf-8")
+    assert "Undated Film" not in heute
 
 
-def test_index_shows_current_day_titled_heute(tmp_path):
+def test_index_is_welcome_page_and_today_lives_on_heute(tmp_path):
     out = build_site(_screenings(), tmp_path / "out", today=date(2026, 11, 20))
     index = (out / "index.html").read_text(encoding="utf-8")
-    assert "<h1>Heute</h1>" in index
-    assert "Early Film" in index
-    assert "A Cinema" in index
-    # no separate page for today
+    assert "<h1>Willkommen</h1>" in index
+    assert "Wichtige Hinweise" in index
+    heute = (out / "heute.html").read_text(encoding="utf-8")
+    assert "<h1>Heute</h1>" in heute
+    assert "Early Film" in heute
+    assert "A Cinema" in heute
+    # no separate dated page for today
     assert not (tmp_path / "out" / "2026-11-20.html").exists()
 
 
@@ -157,13 +160,15 @@ def test_german_compact_day_titles(tmp_path):
     assert "<h1>Sa. 21.11.2026</h1>" in page
 
 
-def test_index_empty_when_nothing_plays_today(tmp_path):
-    # Screenings exist on 20. and 21.11. only — 19.11. stays empty on the start page.
+def test_today_page_empty_when_nothing_plays_today(tmp_path):
+    # Screenings exist on 20. and 21.11. only — 19.11. stays empty on the heute page.
     out = build_site(_screenings(), tmp_path / "out", today=date(2026, 11, 19))
+    heute = (out / "heute.html").read_text(encoding="utf-8")
+    assert "Heute keine Vorstellungen" in heute
+    assert "Fr. 20.11.2026" in heute
+    assert "Sa. 21.11.2026" in heute
     index = (out / "index.html").read_text(encoding="utf-8")
-    assert "Heute keine Vorstellungen" in index
-    assert "Fr. 20.11.2026" in index
-    assert "Sa. 21.11.2026" in index
+    assert "<h1>Willkommen</h1>" in index
 
 
 def test_window_covers_seven_days(tmp_path):
@@ -177,7 +182,7 @@ def test_window_covers_seven_days(tmp_path):
     ]
     out = build_site(screenings, tmp_path / "out", today=date(2026, 11, 20))
     day_pages = sorted((tmp_path / "out").glob("2026-*.html"))
-    # today lives on index.html; tabs/pages cover the following 6 days
+    # today lives on heute.html; tabs/pages cover 7 days total
     assert [p.name for p in day_pages] == [
         "2026-11-21.html",
         "2026-11-22.html",
@@ -186,9 +191,10 @@ def test_window_covers_seven_days(tmp_path):
         "2026-11-25.html",
         "2026-11-26.html",
     ]
-    index = (out / "index.html").read_text(encoding="utf-8")
-    assert "Film 0" in index
-    assert "Film 7" not in index  # day 8 dropped with the page
+    assert (tmp_path / "out" / "heute.html").exists()
+    heute = (out / "heute.html").read_text(encoding="utf-8")
+    assert "Film 0" in heute
+    assert "Film 7" not in heute  # day 8 dropped with the page
 
 
 def test_past_days_are_not_built(tmp_path):
@@ -209,8 +215,8 @@ def test_older_films_filter_is_rendered(tmp_path):
         tmp_path / "out",
         today=date(2026, 11, 20),
     )
-    index = (tmp_path / "out" / "index.html").read_text(encoding="utf-8")
-    filter_group = BeautifulSoup(index, "html.parser").select_one(".film-filter")
+    heute = (tmp_path / "out" / "heute.html").read_text(encoding="utf-8")
+    filter_group = BeautifulSoup(heute, "html.parser").select_one(".film-filter")
 
     buttons = filter_group.find_all("button", class_="filter-btn")
     assert [b.get_text(strip=True) for b in buttons] == \
@@ -218,7 +224,7 @@ def test_older_films_filter_is_rendered(tmp_path):
     assert buttons[0]["aria-pressed"] == "true"  # default
     assert buttons[1]["aria-pressed"] == "false"
 
-    films = BeautifulSoup(index, "html.parser").select("table.grid .film")
+    films = BeautifulSoup(heute, "html.parser").select("table.grid .film")
     def classes_of(fragment):
         return next(div.get("class", []) for div in films if fragment in div.get_text())
     # only 2010+ films are tagged; unknown release years stay visible in the
@@ -228,7 +234,7 @@ def test_older_films_filter_is_rendered(tmp_path):
     assert "film-new" not in classes_of("Unknown Year Film")
 
     assert (tmp_path / "out" / "filter.js").exists()
-    assert '<script src="filter.js" defer></script>' in index
+    assert '<script src="filter.js" defer></script>' in heute
 
 
 def test_cli_demo_build(tmp_path):
@@ -239,9 +245,11 @@ def test_cli_demo_build(tmp_path):
     )
     assert code == 0
     index = (tmp_path / "site" / "index.html").read_text(encoding="utf-8")
-    assert "<h1>Heute</h1>" in index
-    # fixtures span several days; every date tab that is rendered must exist
-    # on disk (the fixture window must cover at least one future day)
+    assert "<h1>Willkommen</h1>" in index
+    heute = (tmp_path / "site" / "heute.html").read_text(encoding="utf-8")
+    assert "<h1>Heute</h1>" in heute
+    # every date tab that is rendered must exist on disk (the fixture window
+    # must cover at least one future day)
     tabs = re.findall(r'<a href="([^"]+)" class="tab', index)
     assert len(tabs) > 1
     for target in tabs:

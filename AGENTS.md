@@ -37,8 +37,9 @@ Guidance for coding agents working in this repository.
       column label; embedded location names vary in spelling (Weißhaus
       publishes ascii "Weisshaus Kino", Off Broadway "OFF Broadway").
   - `site.py` — renders the static site: day pages as a calendar grid
-    (time rows × cinema columns), 7-day window, today = `index.html`
-    ("Heute"), German tab titles like "Mi. 18.11.2026".
+    (time rows × cinema columns), 7-day window, welcome page on `index.html`
+    (tab "Start"), today = `heute.html` ("Heute"), German tab titles like
+    "Mi. 18.11.2026".
   - `films.py` — post-scrape enrichment: release year + original title per
     film via TMDb, cached forever in `film_meta.json` (keyed by normalized
     title); lookups throttle, honor Retry-After on 429, and fail soft.
