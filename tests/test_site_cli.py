@@ -46,6 +46,7 @@ def test_load_real_config():
     assert config.sources[2].detail_url == "http://www.filmpalette-koeln.de/spielplan.html"
     assert config.sources[7].detail_url == "https://filmforumnrw.de/Programm"
     assert config.sources[8].detail_url == "https://filmclub-813.de"
+    assert config.sources[10].detail_url == "https://www.cinenova.de/filmstarts/"
     assert config.sources[0].detail_url is None
     # column headers link to the cinema's homepage, not the program page
     assert config.sources[0].website == "https://www.off-broadway.de/"
