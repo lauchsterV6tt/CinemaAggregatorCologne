@@ -194,5 +194,5 @@ cinema_id = "255"
 cinema_path = "kino-koeln/cinenova-kino-koeln"
 # Kinoheld only offers per-show booking pages; the film info pages under
 # /filmstarts/ cannot be constructed reliably from the API data (their slugs
-# only exist for some films), so link every title to the film overview.
-detail_url = "https://www.cinenova.de/filmstarts/"
+# only exist for some films), so link every title to the program section.
+detail_url = "https://www.cinenova.de/#kinoprogramm"
