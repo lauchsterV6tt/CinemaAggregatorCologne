@@ -6,7 +6,7 @@ Guidance for coding agents working in this repository.
 
 - UV is the **only** project manager and Python runner. Never use `pip`,
   Homebrew, or the system Python. Do not pipe URLs to `sh`.
-- `uv` lives at `/Users/marvin/.local/bin/uv` and may not be on PATH; use the
+- `uv` lives at `~/.local/bin/uv` and may not be on PATH; use the
   absolute path in commands.
 - The system `python3` is broken for development. Run everything through uv:
   - `uv run pytest`
