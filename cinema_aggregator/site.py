@@ -20,8 +20,13 @@ WINDOW_DAYS = 7
 # Abbreviated German weekday names, Monday first.
 GERMAN_WEEKDAYS = ("Mo", "Di", "Mi", "Do", "Fr", "Sa", "So")
 
+# Full German weekday names, Monday first.
+GERMAN_WEEKDAYS_FULL = (
+    "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag",
+)
+
 TODAY_TITLE = "Heute"
-SITE_TITLE = "Lichtspielhaus Programm Köln"
+SITE_TITLE = "Kinoprogramm Köln"
 
 # index.html is the welcome page; today's schedule lives on its own page.
 START_FILENAME = "index.html"
@@ -39,12 +44,16 @@ class GridRow:
 
     label: str
     cells: list[list[Screening]]
+    # start of the slot at 18:00 or later, for the "only evening" filter
+    evening: bool = False
 
 
 @dataclass
 class DayPage:
     day: date | None
     title: str
+    # full weekday name for the page heading; the tab bar uses `title`
+    full_title: str
     cinemas: list[str]
     rows: list[GridRow]
     filename: str
@@ -54,9 +63,14 @@ def build_site(
     screenings: list[Screening],
     out_dir: Path,
     today: date | None = None,
+    cinema_urls: dict[str, str] | None = None,
 ) -> Path:
-    """Group screenings by day, write day pages + index + assets. Returns out_dir."""
+    """Group screenings by day, write day pages + index + assets. Returns out_dir.
+
+    `cinema_urls` maps the cinema column label to the cinema's website; when
+    given, the grid headers link there."""
     today = today or date.today()
+    urls = cinema_urls or {}
     env = Environment(
         loader=FileSystemLoader(TEMPLATES_DIR),
         autoescape=select_autoescape(("html",)),
@@ -75,6 +89,7 @@ def build_site(
         return DayPage(
             day=day,
             title=_day_title(day),
+            full_title=f"{GERMAN_WEEKDAYS_FULL[day.weekday()]}, {day:%d.%m.%Y}",
             cinemas=cinemas,
             rows=rows,
             filename=f"{day.isoformat()}.html",
@@ -92,6 +107,7 @@ def build_site(
     today_page = DayPage(
         day=today,
         title=TODAY_TITLE,
+        full_title=TODAY_TITLE,
         cinemas=cinemas,
         rows=rows,
         filename=TODAY_FILENAME,
@@ -105,7 +121,8 @@ def build_site(
             stale.unlink()
     for page in day_pages:
         rendered = env.get_template("day.html").render(
-            ui=SITE_TITLE, title=page.title, page=page, pages=day_pages, current=page.filename
+            ui=SITE_TITLE, title=page.title, page=page, pages=day_pages, current=page.filename,
+            urls=urls,
         )
         (out_dir / page.filename).write_text(rendered, encoding="utf-8")
 
@@ -144,5 +161,11 @@ def _build_grid(
             )
             for cinema in cinemas
         ]
-        rows.append(GridRow(label=start_time.strftime("%H:%M"), cells=cells))
+        rows.append(
+            GridRow(
+                label=start_time.strftime("%H:%M"),
+                cells=cells,
+                evening=start_time.hour >= 18,
+            )
+        )
     return cinemas, rows

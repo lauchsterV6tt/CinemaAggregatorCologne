@@ -89,6 +89,9 @@ date = ".showing-date"
 # static URL (sites without usable per-film detail pages); overrides any
 # link a scraper found
 # detail_url = "https://mycinema.example.com/whatson"
+# Optional for any scraper: the cinema's homepage, linked from the
+# schedule's column headers (default: the `url` above)
+# website = "https://mycinema.example.com/"
 
 # Sites publishing the program as bold day headers plus "HH:MM Title"
 # lines (Filmpalette-style), with German month names by default:

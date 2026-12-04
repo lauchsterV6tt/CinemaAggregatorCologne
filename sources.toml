@@ -35,6 +35,8 @@
 #   time_formats / date_formats (strptime patterns).
 #   Optional field for any scraper: `detail_url` links every screening of
 #   the source to one static URL (sites without usable per-film pages).
+#   Optional field for any scraper: `website` is the cinema's homepage,
+#   linked from the schedule's column headers (default: `url`).
 #
 # scraper = "text"
 #   For programs published as bold day headers plus "HH:MM Title" lines.
@@ -45,12 +47,14 @@
 name = "Off Broadway"
 scraper = "jsonld"
 url = "https://www.off-broadway.de/programm"
+website = "https://www.off-broadway.de/"
 timezone = "Europe/Berlin"
 
 [sources.filmhaus]
 name = "Filmhaus Köln"
 scraper = "css"
 url = "https://filmhaus-koeln.de/kalender"
+website = "https://filmhaus-koeln.de/"
 timezone = "Europe/Berlin"
 # CSS-module class suffixes change between deploys, so match the stable
 # semantic prefixes with attribute selectors instead.
@@ -69,6 +73,7 @@ time = '[class*="calendar-table_time__"]'
 name = "Filmpalette Köln"
 scraper = "text"
 url = "http://www.filmpalette-koeln.de/spielplan.html"
+website = "http://www.filmpalette-koeln.de/"
 timezone = "Europe/Berlin"
 container = "p" # program lines live in <p> blocks under the Spielplan heading
 time_formats = ["%H:%M"]
@@ -94,6 +99,7 @@ cinema_path = "kino-koeln/odeon-lichtspieltheater-koeln"
 name = "Lichtspiele Kalk"
 scraper = "css"
 url = "https://www.lichtspiele-kalk.de/programm/"
+website = "https://www.lichtspiele-kalk.de/"
 timezone = "Europe/Berlin"
 yearless_dates = true
 date_formats = ["%d.%m.", "%d.%m.%Y"]
@@ -113,6 +119,7 @@ link = "a:-soup-contains('Mehr Infos')"
 name = "Metropolis"
 scraper = "jsonld"
 url = "https://metropolis-koeln.de/programm"
+website = "https://metropolis-koeln.de/"
 timezone = "Europe/Berlin"
 
 [sources.traumathek]
@@ -123,6 +130,7 @@ timezone = "Europe/Berlin"
 name = "Traumathek"
 scraper = "traumathek"
 url = "https://www.traumathek.de/ic/page/806/veranstaltungen-aktuell.html"
+website = "https://www.traumathek.de/"
 timezone = "Europe/Berlin"
 
 [sources.filmforum]
@@ -134,6 +142,7 @@ timezone = "Europe/Berlin"
 name = "Filmforum NRW"
 scraper = "css"
 url = "https://filmforumnrw.de/Programm"
+website = "https://filmforumnrw.de/"
 timezone = "Europe/Berlin"
 detail_url = "https://filmforumnrw.de/Programm"
 yearless_dates = true
@@ -159,8 +168,11 @@ link = "a[href^='https://filmforumnrw.de/termin.aspx']"
 name = "Filmclub 813"
 scraper = "filmclub"
 url = "https://filmclub-813.de/der-filmclub/"
+website = "https://filmclub-813.de/"
 timezone = "Europe/Berlin"
 container = "div.textwidget"
+# no per-film detail pages: link every title to the cinema's homepage
+detail_url = "https://filmclub-813.de"
 
 [sources.weisshaus]
 # Standard schema.org ScreeningEvents embedded in the page (one ld+json
@@ -168,6 +180,7 @@ container = "div.textwidget"
 name = "Weißhaus Kino"
 scraper = "jsonld"
 url = "https://www.weisshaus-kino.de/programm"
+website = "https://www.weisshaus-kino.de/"
 timezone = "Europe/Berlin"
 
 [sources.cinenova]

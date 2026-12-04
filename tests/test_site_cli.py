@@ -45,7 +45,11 @@ def test_load_real_config():
     # sources without per-film detail pages link every title to one static URL
     assert config.sources[2].detail_url == "http://www.filmpalette-koeln.de/spielplan.html"
     assert config.sources[7].detail_url == "https://filmforumnrw.de/Programm"
+    assert config.sources[8].detail_url == "https://filmclub-813.de"
     assert config.sources[0].detail_url is None
+    # column headers link to the cinema's homepage, not the program page
+    assert config.sources[0].website == "https://www.off-broadway.de/"
+    assert config.sources[3].website is None  # url already is the homepage
 
 
 def test_static_detail_url_applied_to_all_screenings(monkeypatch):
@@ -126,6 +130,11 @@ def test_day_grid_time_rows_by_cinema_columns(tmp_path):
     cells = first_row.find_all("td")
     assert cells[0].get_text(strip=True) == "Early Film"
     assert cells[1].get_text(strip=True) == "" and "empty" in cells[1].get("class", [])
+    # film detail links open in a new tab (B Cinema's film carries a URL)
+    film_link = soup.select_one("table.grid .film a")
+    assert film_link["href"] == "https://b.example/f"
+    assert film_link["target"] == "_blank"
+    assert film_link["rel"] == ["noopener"]
 
 
 def test_grouped_by_cinema(tmp_path):
@@ -154,10 +163,13 @@ def test_index_is_welcome_page_and_today_lives_on_heute(tmp_path):
     assert not (tmp_path / "out" / "2026-11-20.html").exists()
 
 
-def test_german_compact_day_titles(tmp_path):
+def test_german_day_titles(tmp_path):
     out = build_site(_screenings(), tmp_path / "out", today=date(2026, 11, 20))
     page = (out / "2026-11-21.html").read_text(encoding="utf-8")
-    assert "<h1>Sa. 21.11.2026</h1>" in page
+    # full weekday name on the page heading ...
+    assert "<h1>Samstag, 21.11.2026</h1>" in page
+    # ... compact abbreviation in the tab bar
+    assert '>Sa. 21.11.2026</a>' in page
 
 
 def test_today_page_empty_when_nothing_plays_today(tmp_path):
@@ -220,7 +232,7 @@ def test_older_films_filter_is_rendered(tmp_path):
 
     buttons = filter_group.find_all("button", class_="filter-btn")
     assert [b.get_text(strip=True) for b in buttons] == \
-        ["Show All Films", "Show only older Films"]
+        ["Alle Filme", "Nur ältere Filme", "Nur Abendvorstellungen"]
     assert buttons[0]["aria-pressed"] == "true"  # default
     assert buttons[1]["aria-pressed"] == "false"
 
@@ -283,6 +295,67 @@ def test_cli_demo_report_written(tmp_path):
     assert '"total"' in report_path.read_text(encoding="utf-8")
 
 
+def test_evening_rows_are_marked_and_button_rendered(tmp_path):
+    from bs4 import BeautifulSoup
+
+    out = build_site(
+        [
+            Screening("A Cinema", "Matinee", _tz(10)),
+            Screening("A Cinema", "Six PM Film", _tz(18)),
+            Screening("A Cinema", "Late Film", _tz(23)),
+        ],
+        tmp_path / "out",
+        today=date(2026, 11, 20),
+    )
+    soup = BeautifulSoup(
+        (out / "heute.html").read_text(encoding="utf-8"), "html.parser"
+    )
+    rows = {
+        tr.th.get_text(strip=True): tr
+        for tr in soup.select("table.grid tbody tr")
+    }
+    # 18:00 or later counts as evening, earlier does not
+    assert "row-evening" in rows["18:00"].get("class", [])
+    assert "row-evening" in rows["23:00"].get("class", [])
+    assert "row-evening" not in rows["10:00"].get("class", [])
+
+    buttons = soup.select(".film-filter .filter-btn")
+    assert [b.get_text(strip=True) for b in buttons] == \
+        ["Alle Filme", "Nur ältere Filme", "Nur Abendvorstellungen"]
+    assert buttons[2]["data-mode"] == "evening"
+    assert buttons[2]["aria-pressed"] == "false"  # default is "all"
+
+
+def test_cinema_headers_link_to_websites(tmp_path):
+    from bs4 import BeautifulSoup
+
+    out = build_site(
+        _screenings(),
+        tmp_path / "out",
+        today=date(2026, 11, 20),
+        cinema_urls={"A Cinema": "https://a.example", "B Cinema": "https://b.example"},
+    )
+    soup = BeautifulSoup(
+        (out / "heute.html").read_text(encoding="utf-8"), "html.parser"
+    )
+    links = {
+        th.get_text(strip=True): (th.find("a")["href"], th.find("a")["target"])
+        for th in soup.select("table.grid thead th")
+        if th.find("a")
+    }
+    assert links == {
+        "A Cinema": ("https://a.example", "_blank"),
+        "B Cinema": ("https://b.example", "_blank"),
+    }
+
+    # without a mapping the headers stay plain text
+    out = build_site(_screenings(), tmp_path / "out2", today=date(2026, 11, 20))
+    soup = BeautifulSoup(
+        (out / "heute.html").read_text(encoding="utf-8"), "html.parser"
+    )
+    assert not soup.select("table.grid thead th a")
+
+
 def test_cli_demo_build(tmp_path):
     import re
 
@@ -300,3 +373,15 @@ def test_cli_demo_build(tmp_path):
     assert len(tabs) > 1
     for target in tabs:
         assert (tmp_path / "site" / target).exists()
+    # the CLI always passes the sources' websites, so every cinema header
+    # (anything but the empty time column) is a link
+    from bs4 import BeautifulSoup
+
+    for page_path in (tmp_path / "site").glob("*.html"):
+        soup = BeautifulSoup(page_path.read_text(encoding="utf-8"), "html.parser")
+        for th in soup.select("table.grid thead th"):
+            if "time-col" in (th.get("class") or []):
+                continue
+            assert th.find("a"), (
+                f"unlinked cinema header {th.get_text(strip=True)!r} in {page_path.name}"
+            )

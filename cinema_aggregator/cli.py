@@ -47,6 +47,12 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error: {exc}", file=sys.stderr)
         return 2
 
+    # cinema column headers link to each source's homepage (website field),
+    # falling back to the scrape URL
+    cinema_urls = {
+        source.name: (source.website or source.url) for source in config.sources
+    }
+
     if args.demo:
         from .demo import demo_screenings
 
@@ -70,7 +76,7 @@ def main(argv: list[str] | None = None) -> int:
         )
         print(f"report written to {args.report}")
 
-    out = build_site(screenings, args.out)
+    out = build_site(screenings, args.out, cinema_urls=cinema_urls)
     print(f"site written to {out}/index.html")
     return 0
 

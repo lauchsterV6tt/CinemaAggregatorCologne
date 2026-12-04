@@ -1,13 +1,14 @@
 {% extends "base.html" %}
 {% block title %}{{ page.title }} — {{ ui }}{% endblock %}
 {% block content %}
-  <h1>{{ page.title }}</h1>
+  <h1>{{ page.full_title }}</h1>
   {% if not page.rows %}
     <p>Heute keine Vorstellungen.</p>
   {% else %}
   <div class="film-filter" role="group" aria-label="Filme filtern">
-    <button type="button" class="filter-btn" data-mode="all" aria-pressed="true">Show All Films</button>
-    <button type="button" class="filter-btn" data-mode="old" aria-pressed="false">Show only older Films</button>
+    <button type="button" class="filter-btn" data-mode="all" aria-pressed="true">Alle Filme</button>
+    <button type="button" class="filter-btn" data-mode="old" aria-pressed="false">Nur ältere Filme</button>
+    <button type="button" class="filter-btn" data-mode="evening" aria-pressed="false">Nur Abendvorstellungen</button>
   </div>
   <div class="grid-wrap">
     <table class="grid">
@@ -15,20 +16,26 @@
         <tr>
           <th class="time-col"><span class="visually-hidden">Uhrzeit</span></th>
           {% for cinema in page.cinemas %}
-            <th scope="col">{{ cinema }}</th>
+            <th scope="col">
+              {%- if cinema in urls -%}
+                <a href="{{ urls[cinema] }}" target="_blank" rel="noopener">{{ cinema }}</a>
+              {%- else -%}
+                {{ cinema }}
+              {%- endif -%}
+            </th>
           {% endfor %}
         </tr>
       </thead>
       <tbody>
         {% for row in page.rows %}
-        <tr>
+        <tr {% if row.evening %}class="row-evening"{% endif %}>
           <th scope="row" class="time-col">{{ row.label }}</th>
           {% for cell in row.cells %}
             <td class="{% if not cell %}empty{% endif %}">
               {% for screening in cell %}
                 <div class="film{% if screening.release_year and screening.release_year | int >= 2010 %} film-new{% endif %}">
                   {% if screening.detail_url %}
-                    <a href="{{ screening.detail_url }}">{{ screening.title }}</a>
+                    <a href="{{ screening.detail_url }}" target="_blank" rel="noopener">{{ screening.title }}</a>
                   {% else %}
                     {{ screening.title }}
                   {% endif %}

@@ -1,32 +1,55 @@
 :root {
-  --bg: #14121b;
-  --fg: #f1eee9;
-  --accent: #e8b64c;
-  --muted: #9a94a8;
-  --card: #221e2e;
+  --bg: #d8d6d1;
+  --fg: #000000;
+  --muted: #4f4d4a;
+  --card: #c7c5c0;
+  --line: #a3a19c;
+  --accent: #f0d839; /* highlighter yellow, after Cahiers du Cinéma covers */
 }
 
 * { box-sizing: border-box; }
 
+::selection { background: var(--accent); color: var(--fg); }
+
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
   background: var(--bg);
   color: var(--fg);
   line-height: 1.5;
 }
 
+/* Condensed grotesque display type, after the Cahiers du Cinéma masthead. */
+h1, h2 {
+  font-family: Oswald, "Arial Narrow", "Helvetica Neue Condensed", sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Highlighter sweep under the page heading, like the cover's yellow marks. */
+h1 {
+  display: inline-block;
+  font-size: 2.2rem;
+  margin: 0.5rem 0 1rem;
+  background: linear-gradient(transparent 62%, var(--accent) 62%);
+}
+
+h2 { font-size: 1.5rem; }
+
 .site-header {
   padding: 1.5rem 2rem 0;
-  border-bottom: 1px solid #322c42;
+  border-bottom: 1px solid var(--fg);
 }
 
 .site-title {
-  color: var(--accent);
-  font-size: 1.4rem;
+  color: var(--fg);
+  font-family: Oswald, "Arial Narrow", "Helvetica Neue Condensed", sans-serif;
+  font-size: 1.7rem;
   text-decoration: none;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 
 .tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
@@ -36,17 +59,23 @@ body {
   border-radius: 999px;
   color: var(--muted);
   text-decoration: none;
-  font-size: 0.9rem;
+  font-family: Oswald, "Arial Narrow", "Helvetica Neue Condensed", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
-.tab.active, .tab:hover { background: var(--card); color: var(--fg); }
+.tab.active { background: var(--accent); color: var(--fg); }
+.tab.active:hover { text-decoration: underline; }
+.tab:hover { background: var(--fg); color: #ffffff; }
 
 main { max-width: 62rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
 
 .day-list { list-style: none; padding: 0; }
 .day-list li { margin: 0.25rem 0; }
 .day-list a { color: var(--fg); text-decoration: none; }
-.day-list a:hover { color: var(--accent); }
+.day-list a:hover { text-decoration: underline; }
 
 /* Day grid: screening times as rows, cinemas as columns. */
 .grid-wrap {
@@ -64,48 +93,61 @@ table.grid {
 }
 
 table.grid th {
-  color: var(--muted);
+  font-family: Oswald, "Arial Narrow", "Helvetica Neue Condensed", sans-serif;
+  color: var(--fg);
   font-size: 0.85rem;
+  font-weight: 400;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.1em;
   padding: 0.6rem 0.75rem;
   text-align: left;
-  border-bottom: 2px solid #322c42;
+  border-bottom: 2px solid var(--fg);
 }
 
 table.grid td {
   padding: 0.5rem 0.75rem;
-  border-bottom: 1px solid #322c42;
+  border-bottom: 1px solid var(--line);
   vertical-align: top;
   min-width: 9rem;
 }
 
 table.grid td.empty { background: transparent; }
+
+/* cinema names in the header row link to the cinemas' websites */
+table.grid thead th a { color: inherit; text-decoration: none; }
+table.grid thead th a:hover { text-decoration: underline; }
 table.grid tbody th.time-col,
 table.grid thead th.time-col {
-  color: var(--accent);
+  font-family: "EB Garamond", Garamond, Georgia, serif;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   width: 1%;
-  background: var(--bg);
+  background: var(--accent);
   position: sticky;
   left: 0;
   z-index: 1;
-  border-right: 1px solid #322c42;
+  border-right: 1px solid var(--line);
 }
+
+/* the empty top-left corner cell stays paper-coloured */
+table.grid thead th.time-col { background: var(--bg); }
 
 /* Stripe entire rows, not just filled cells; the sticky time column needs
    its own opaque override to match the row it sits in. */
 table.grid tbody tr:nth-child(odd) td,
 table.grid tbody tr:nth-child(odd) th.time-col { background: var(--card); }
+table.grid tbody tr:nth-child(odd) th.time-col { background: var(--accent); }
 
 /* Larger tap target for the title link inside dense grid cells. */
 .film a { color: var(--fg); text-decoration: none; padding: 0.15rem 0; }
-.film a:hover { text-decoration: underline; }
+.film a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
 
 /* "older films" filter: build-time class on 2010+ films, toggled by filter.js;
    films without a known release year stay visible */
 body.only-old .film.film-new { display: none; }
+
+/* "only evening" filter: build-time class on 18:00+ rows, toggled by filter.js */
+body.only-evening table.grid tbody tr:not(.row-evening) { display: none; }
 
 .film-filter {
   display: flex;
@@ -117,7 +159,7 @@ body.only-old .film.film-new { display: none; }
 .filter-btn {
   padding: 0.35rem 0.9rem;
   border-radius: 999px;
-  border: 1px solid #322c42;
+  border: 1px solid var(--fg);
   background: transparent;
   color: var(--muted);
   font: inherit;
@@ -126,7 +168,7 @@ body.only-old .film.film-new { display: none; }
 }
 
 .filter-btn:hover { color: var(--fg); }
-.filter-btn[aria-pressed="true"] { background: var(--card); color: var(--fg); }
+.filter-btn[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
 
 .film-meta {
   display: block;
@@ -155,7 +197,7 @@ footer {
    readable while swiping. */
 @media (max-width: 640px) {
   .site-header { padding: 1rem 1rem 0; }
-  .site-title { font-size: 1.2rem; }
+  .site-title { font-size: 1.4rem; }
   main { padding: 1rem 0.5rem 2.5rem; }
 
   .tab { padding: 0.45rem 0.8rem; }
