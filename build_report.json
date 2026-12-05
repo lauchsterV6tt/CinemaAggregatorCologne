@@ -4,7 +4,7 @@
       "screenings": 33
     },
     "filmhaus": {
-      "screenings": 97
+      "screenings": 95
     },
     "filmpalette": {
       "screenings": 37
@@ -34,5 +34,5 @@
       "screenings": 59
     }
   },
-  "total": 446
+  "total": 444
 }
