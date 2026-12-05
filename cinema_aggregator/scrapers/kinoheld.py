@@ -33,7 +33,7 @@ query {{
         name
         movie {{ title }}
         shows {{
-          data {{ name beginning urlSlug movie {{ title }} }}
+          data {{ name beginning urlSlug movie {{ title urlSlug }} }}
         }}
       }}
     }}
@@ -100,6 +100,11 @@ def _parse_start(value: str | None, source: Source) -> datetime | None:
 def _detail_url(source: Source, show: dict) -> str | None:
     if not source.cinema_path:
         return None
+    # The movie's own page (/film/{slug}) is the info page; /vorstellung/{slug}
+    # is the booking widget, so prefer the movie slug when the API has one.
+    movie_slug = (show.get("movie") or {}).get("urlSlug")
+    if movie_slug:
+        return f"https://www.kinoheld.de/{source.cinema_path}/film/{movie_slug}"
     slug = show.get("urlSlug")
     if not slug:
         return None
