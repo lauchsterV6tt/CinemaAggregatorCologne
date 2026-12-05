@@ -55,6 +55,17 @@ h2 { font-size: 1.5rem; }
   letter-spacing: 0.06em;
 }
 
+/* subtitle line under the masthead, like the cover's issue line */
+.site-subtitle {
+  margin: 0.15rem 0 0;
+  font-family: Oswald, "Arial Narrow", "Helvetica Neue Condensed", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--muted);
+}
+
 .tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
 
 .tab {
@@ -201,6 +212,7 @@ footer {
 @media (max-width: 640px) {
   .site-header { padding: 1rem 1rem 0; }
   .site-title { font-size: 1.4rem; }
+  .site-subtitle { font-size: 0.7rem; letter-spacing: 0.16em; }
   main { padding: 1rem 0.5rem 2.5rem; }
 
   /* single scrollable tab strip instead of several wrapped rows; the mask

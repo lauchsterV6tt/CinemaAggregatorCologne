@@ -26,7 +26,8 @@ GERMAN_WEEKDAYS_FULL = (
 )
 
 TODAY_TITLE = "Heute"
-SITE_TITLE = "Indie-Kinoprogramm Köln"
+SITE_TITLE = "Kino Cologne"
+SITE_SUBTITLE = "Das Indie-Kinoprogramm für Köln"
 
 # index.html is the welcome page; today's schedule lives on its own page.
 START_FILENAME = "index.html"
@@ -126,7 +127,7 @@ def build_site(
     asset_version = datetime.now().strftime("%Y%m%d%H%M")
     for page in day_pages:
         rendered = env.get_template("day.html").render(
-            ui=SITE_TITLE, title=page.title, page=page, pages=day_pages, current=page.filename,
+            ui=SITE_TITLE, subtitle=SITE_SUBTITLE, title=page.title, page=page, pages=day_pages, current=page.filename,
             urls=urls,
             asset_version=asset_version,
         )
@@ -134,6 +135,7 @@ def build_site(
 
     start = env.get_template("start.html").render(
         ui=SITE_TITLE,
+        subtitle=SITE_SUBTITLE,
         pages=day_pages,
         current=START_FILENAME,
         generated_at=datetime.now(),
