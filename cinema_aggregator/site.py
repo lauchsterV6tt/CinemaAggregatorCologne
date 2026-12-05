@@ -144,6 +144,9 @@ def build_site(
     out_dir.mkdir(parents=True, exist_ok=True)
     shutil.copy2(ASSETS_DIR / "style.css", out_dir / "style.css")
     shutil.copy2(ASSETS_DIR / "filter.js", out_dir / "filter.js")
+    shutil.copy2(ASSETS_DIR / "favicon.svg", out_dir / "favicon.svg")
+    shutil.copy2(ASSETS_DIR / "favicon.png", out_dir / "favicon.png")
+    shutil.copy2(ASSETS_DIR / "apple-touch-icon.png", out_dir / "apple-touch-icon.png")
     return out_dir
 
 

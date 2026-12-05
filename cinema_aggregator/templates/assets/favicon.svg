@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- highlighter-yellow tile after the Cahiers du Cinéma accent -->
+  <rect x="3" y="3" width="94" height="94" rx="22" fill="#f0d839"/>
+  <g fill="#000000">
+    <rect x="20" y="14" width="16" height="72"/>
+    <polygon points="30,50 22.5,43.25 80,7.5 87.5,14.25"/>
+    <polygon points="30,50 22.5,56.75 80,92.5 87.5,85.75"/>
+    <circle cx="36" cy="50" r="8.5"/>
+  </g>
+</svg>
