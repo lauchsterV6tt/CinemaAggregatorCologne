@@ -248,7 +248,7 @@ def test_older_films_filter_is_rendered(tmp_path):
     assert "film-new" not in classes_of("Unknown Year Film")
 
     assert (tmp_path / "out" / "filter.js").exists()
-    assert '<script src="filter.js" defer></script>' in heute
+    assert '<script src="filter.js?v=' in heute
 
 
 def test_scrape_all_records_per_source_stats(monkeypatch, tmp_path):

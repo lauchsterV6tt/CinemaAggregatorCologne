@@ -203,7 +203,8 @@ footer {
   .site-title { font-size: 1.4rem; }
   main { padding: 1rem 0.5rem 2.5rem; }
 
-  /* single scrollable tab strip instead of several wrapped rows */
+  /* single scrollable tab strip instead of several wrapped rows; the mask
+     fades both edges out to hint that the strip continues */
   .tabs {
     flex-wrap: nowrap;
     overflow-x: auto;
@@ -211,6 +212,8 @@ footer {
     overscroll-behavior-x: contain;
     scrollbar-width: none;
     padding-bottom: 0.25rem;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 32px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 32px), transparent 100%);
   }
   .tabs::-webkit-scrollbar { display: none; }
   .tab { padding: 0.55rem 0.9rem; white-space: nowrap; }

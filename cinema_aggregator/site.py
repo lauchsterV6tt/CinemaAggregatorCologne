@@ -121,10 +121,14 @@ def build_site(
     for stale in out_dir.glob("*.html"):
         if stale.name not in keep:
             stale.unlink()
+    # Cache-buster for style.css / filter.js: changes every build, so browsers
+    # pick up new assets right after a deploy.
+    asset_version = datetime.now().strftime("%Y%m%d%H%M")
     for page in day_pages:
         rendered = env.get_template("day.html").render(
             ui=SITE_TITLE, title=page.title, page=page, pages=day_pages, current=page.filename,
             urls=urls,
+            asset_version=asset_version,
         )
         (out_dir / page.filename).write_text(rendered, encoding="utf-8")
 
@@ -133,6 +137,7 @@ def build_site(
         pages=day_pages,
         current=START_FILENAME,
         generated_at=datetime.now(),
+        asset_version=asset_version,
     )
     (out_dir / START_FILENAME).write_text(start, encoding="utf-8")
 
