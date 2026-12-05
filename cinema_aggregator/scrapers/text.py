@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING
 
 from bs4 import BeautifulSoup
 
-from ..models import Screening, localize
+from ..models import Screening, localize, today_in
 from .dates import month_lookup, parse_year_context
 
 if TYPE_CHECKING:
@@ -42,7 +42,7 @@ def scrape(source: Source, session=None) -> list[Screening]:
 
 
 def parse_screenings(html: str, source: Source, today: date | None = None) -> list[Screening]:
-    today = today or date.today()
+    today = today or today_in(source.timezone)
     soup = BeautifulSoup(html, "html.parser")
     months = month_lookup(source.month_names or GERMAN_MONTHS)
     day_re = re.compile(source.day_pattern or DEFAULT_DAY_PATTERN)

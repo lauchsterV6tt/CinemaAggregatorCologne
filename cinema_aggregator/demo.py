@@ -9,7 +9,7 @@ import json
 from datetime import date
 from importlib import resources
 
-from .models import Screening  # noqa: F401
+from .models import Screening, today_in  # noqa: F401
 from .scrapers import css as css_scraper
 from .scrapers import filmclub as filmclub_scraper
 from .scrapers import jsonld as jsonld_scraper
@@ -27,7 +27,7 @@ def _fixture(source_key: str, ext: str = "html") -> str:
 
 
 def demo_screenings(config: Config, today: date | None = None) -> list[Screening]:
-    today = today or date.today()
+    today = today or today_in()
     screenings: list[Screening] = []
     for source in config.sources:
         if source.scraper == "jsonld":

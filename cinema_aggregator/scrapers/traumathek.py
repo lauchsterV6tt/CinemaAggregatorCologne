@@ -15,7 +15,7 @@ from typing import TYPE_CHECKING
 
 from bs4 import BeautifulSoup, NavigableString, Tag
 
-from ..models import Screening, localize
+from ..models import Screening, localize, today_in
 
 if TYPE_CHECKING:
     from ..sources import Source
@@ -99,7 +99,7 @@ def _title(block: Tag | None, header_node: Tag) -> str | None:
 def _start(match: re.Match, source: Source, today: date | None) -> datetime | None:
     day, month = int(match.group(1)), int(match.group(2))
     hour, minute = int(match.group(3)), int(match.group(4) or 0)
-    today = today or date.today()
+    today = today or today_in(source.timezone)
     year = today.year
     if (month, day) < (today.month, today.day):
         year += 1

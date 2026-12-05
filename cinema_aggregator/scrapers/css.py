@@ -27,7 +27,7 @@ from typing import TYPE_CHECKING
 import soupsieve
 from bs4 import BeautifulSoup, Tag
 
-from ..models import Screening, absolutize, localize
+from ..models import Screening, absolutize, localize, today_in
 from .dates import parse_date
 
 if TYPE_CHECKING:
@@ -44,6 +44,7 @@ def scrape(source: Source, session=None) -> list[Screening]:
 
 
 def parse_screenings(html: str, source: Source, today: date | None = None) -> list[Screening]:
+    today = today or today_in(source.timezone)
     soup = BeautifulSoup(html, "html.parser")
     base = source.selectors
     groups = soup.select(base["group"]) if base.get("group") else [soup]

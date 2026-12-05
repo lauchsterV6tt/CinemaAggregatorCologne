@@ -9,7 +9,7 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from .models import Screening
+from .models import Screening, today_in
 
 TEMPLATES_DIR = Path(__file__).parent / "templates"
 ASSETS_DIR = TEMPLATES_DIR / "assets"
@@ -69,7 +69,9 @@ def build_site(
 
     `cinema_urls` maps the cinema column label to the cinema's website; when
     given, the grid headers link there."""
-    today = today or date.today()
+    # Cologne date, not the runner's UTC date — around local midnight the two
+    # differ, and the CI build must show the right day's program.
+    today = today or today_in()
     urls = cinema_urls or {}
     env = Environment(
         loader=FileSystemLoader(TEMPLATES_DIR),

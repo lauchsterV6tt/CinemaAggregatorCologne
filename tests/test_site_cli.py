@@ -357,6 +357,41 @@ def test_cinema_headers_link_to_websites(tmp_path):
     assert not soup.select("table.grid thead th a")
 
 
+def test_today_in_resolves_cologne_date_not_utc(monkeypatch):
+    from cinema_aggregator import models
+
+    class FakeDateTime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            # Friday 23:30 UTC — already Saturday in Cologne
+            base = datetime(2026, 12, 4, 23, 30, tzinfo=timezone.utc)
+            return base if tz is None else base.astimezone(tz)
+
+    monkeypatch.setattr(models, "datetime", FakeDateTime)
+    assert models.today_in("Europe/Berlin") == date(2026, 12, 5)
+    assert models.today_in("UTC") == date(2026, 12, 4)
+
+
+def test_build_site_defaults_to_cologne_date(monkeypatch, tmp_path):
+    import cinema_aggregator.site as site_mod
+
+    # 23:30 UTC on Friday: the UTC date is Friday, Cologne is already on
+    # Saturday — the CI runner must build Saturday's program.
+    monkeypatch.setattr(
+        site_mod, "today_in", lambda: date(2026, 12, 5)
+    )
+    screenings = [
+        Screening("A Cinema", "Saturday Film",
+                  datetime(2026, 12, 5, 20, tzinfo=timezone.utc)),
+        Screening("A Cinema", "Friday Film",
+                  datetime(2026, 12, 4, 20, tzinfo=timezone.utc)),
+    ]
+    out = site_mod.build_site(screenings, tmp_path / "out")
+    heute = (out / "heute.html").read_text(encoding="utf-8")
+    assert "Saturday Film" in heute
+    assert "Friday Film" not in heute
+
+
 def test_cli_demo_build(tmp_path):
     import re
 

@@ -41,3 +41,15 @@ def localize(value: datetime, tz_name: str | None) -> datetime:
     if value.tzinfo is not None or not tz_name:
         return value
     return value.replace(tzinfo=ZoneInfo(tz_name))
+
+
+DEFAULT_TIMEZONE = "Europe/Berlin"
+
+
+def today_in(tz_name: str | None = DEFAULT_TIMEZONE) -> date:
+    """Current date in the given IANA timezone (Cologne by default).
+
+    Build code must never use date.today() directly: the CI runner clock runs
+    on UTC, which around local midnight resolves to the wrong day."""
+    now = datetime.now(ZoneInfo(tz_name)) if tz_name else datetime.now()
+    return now.date()

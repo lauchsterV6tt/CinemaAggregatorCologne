@@ -14,9 +14,8 @@ from __future__ import annotations
 
 from datetime import date, datetime, timedelta
 from typing import TYPE_CHECKING
-from zoneinfo import ZoneInfo
 
-from ..models import Screening, localize
+from ..models import Screening, localize, today_in
 from .http import post_json
 
 if TYPE_CHECKING:
@@ -88,9 +87,7 @@ def parse_screenings(payload: dict, source: Source) -> list[Screening]:
 
 
 def _today(timezone_name: str | None) -> date:
-    if timezone_name:
-        return datetime.now(ZoneInfo(timezone_name)).date()
-    return date.today()
+    return today_in(timezone_name)
 
 
 def _parse_start(value: str | None, source: Source) -> datetime | None:

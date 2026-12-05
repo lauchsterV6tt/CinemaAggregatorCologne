@@ -20,7 +20,7 @@ from typing import TYPE_CHECKING
 
 from bs4 import BeautifulSoup
 
-from ..models import Screening, localize
+from ..models import Screening, localize, today_in
 
 if TYPE_CHECKING:
     from ..sources import Source
@@ -52,6 +52,7 @@ def parse_screenings(
     but the first repeat the showtime without repeating the date, so the
     previous paragraph's start is inherited.
     """
+    today = today or today_in(source.timezone)
     soup = BeautifulSoup(html, "html.parser")
     roots = soup.select(source.container) if source.container else [soup]
     screenings: list[Screening] = []
