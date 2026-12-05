@@ -41,32 +41,41 @@ h1 {
 h2 { font-size: 1.5rem; }
 
 .site-header {
-  padding: 1.5rem 2rem 0;
+  padding: 0 2rem;
   border-bottom: 1px solid var(--fg);
+}
+
+/* yellow masthead band, after the Cahiers du Cinéma covers */
+.masthead {
+  margin: 0 -2rem;
+  padding: 1.5rem 2rem 1.25rem;
+  background: var(--accent);
+  text-align: center;
 }
 
 .site-title {
   color: var(--fg);
-  font-family: Oswald, "Arial Narrow", "Helvetica Neue Condensed", sans-serif;
-  font-size: 1.7rem;
+  font-family: "Playfair Display", Didot, "Bodoni MT", "Times New Roman", serif;
+  font-size: 2.4rem;
+  line-height: 1;
   text-decoration: none;
-  font-weight: 500;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.03em;
 }
 
-/* subtitle line under the masthead, like the cover's issue line */
+/* subtitle line under the masthead, like the cover's issue strip */
 .site-subtitle {
-  margin: 0.15rem 0 0;
-  font-family: Oswald, "Arial Narrow", "Helvetica Neue Condensed", sans-serif;
+  margin: 0.5rem 0 0;
+  font-family: "EB Garamond", Garamond, Georgia, serif;
   font-size: 0.8rem;
-  font-weight: 400;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.22em;
-  color: var(--muted);
+  letter-spacing: 0.28em;
+  color: var(--fg);
 }
 
-.tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; padding-bottom: 0; }
 
 .tab {
   padding: 0.4rem 0.9rem;
@@ -210,9 +219,10 @@ footer {
    needs less horizontal scrolling; the sticky time column keeps rows
    readable while swiping. */
 @media (max-width: 640px) {
-  .site-header { padding: 1rem 1rem 0; }
-  .site-title { font-size: 1.4rem; }
-  .site-subtitle { font-size: 0.7rem; letter-spacing: 0.16em; }
+  .site-header { padding: 0 1rem; }
+  .masthead { margin: 0 -1rem; padding: 1.1rem 1rem 1rem; }
+  .site-title { font-size: 1.9rem; }
+  .site-subtitle { font-size: 0.65rem; letter-spacing: 0.18em; }
   main { padding: 1rem 0.5rem 2.5rem; }
 
   /* single scrollable tab strip instead of several wrapped rows; the mask

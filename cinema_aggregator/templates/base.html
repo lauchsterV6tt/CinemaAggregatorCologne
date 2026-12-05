@@ -10,14 +10,16 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v={{ asset_version }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v={{ asset_version }}">
   <script src="filter.js?v={{ asset_version }}" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="site-title" href="index.html">{{ ui }}</a>
-    <p class="site-subtitle">{{ subtitle }}</p>
+    <div class="masthead">
+      <a class="site-title" href="index.html">{{ ui }}</a>
+      <p class="site-subtitle">{{ subtitle }}</p>
+    </div>
     <nav class="tabs">
       <a href="index.html" class="tab {% if current == 'index.html' %}active{% endif %}">Start</a>
       {% for page in pages %}
