@@ -15,7 +15,7 @@ TEMPLATES_DIR = Path(__file__).parent / "templates"
 ASSETS_DIR = TEMPLATES_DIR / "assets"
 
 # Day pages are built for today..today+WINDOW_DAYS-1 only.
-WINDOW_DAYS = 7
+WINDOW_DAYS = 8
 
 # Abbreviated German weekday names, Monday first.
 GERMAN_WEEKDAYS = ("Mo", "Di", "Mi", "Do", "Fr", "Sa", "So")

@@ -195,7 +195,7 @@ def test_window_covers_seven_days(tmp_path):
     ]
     out = build_site(screenings, tmp_path / "out", today=date(2026, 11, 20))
     day_pages = sorted((tmp_path / "out").glob("2026-*.html"))
-    # today lives on heute.html; tabs/pages cover 7 days total
+    # today lives on heute.html; tabs/pages cover 8 days total
     assert [p.name for p in day_pages] == [
         "2026-11-21.html",
         "2026-11-22.html",
@@ -203,11 +203,12 @@ def test_window_covers_seven_days(tmp_path):
         "2026-11-24.html",
         "2026-11-25.html",
         "2026-11-26.html",
+        "2026-11-27.html",
     ]
     assert (tmp_path / "out" / "heute.html").exists()
     heute = (out / "heute.html").read_text(encoding="utf-8")
     assert "Film 0" in heute
-    assert "Film 7" not in heute  # day 8 dropped with the page
+    assert "Film 8" not in heute  # day 9 dropped with the page
 
 
 def test_past_days_are_not_built(tmp_path):
