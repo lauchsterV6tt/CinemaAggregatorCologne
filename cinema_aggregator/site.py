@@ -26,7 +26,7 @@ GERMAN_WEEKDAYS_FULL = (
 )
 
 TODAY_TITLE = "Heute"
-SITE_TITLE = "Kinoprogramm Köln"
+SITE_TITLE = "Indie-Kinoprogramm Köln"
 
 # index.html is the welcome page; today's schedule lives on its own page.
 START_FILENAME = "index.html"
