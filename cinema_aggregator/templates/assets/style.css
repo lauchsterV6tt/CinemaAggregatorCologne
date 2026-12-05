@@ -5,6 +5,7 @@
   --card: #c7c5c0;
   --line: #a3a19c;
   --accent: #f0d839; /* highlighter yellow, after Cahiers du Cinéma covers */
+  --masthead: #e2e0db; /* banner band, a step lighter than the page */
 }
 
 * { box-sizing: border-box; }
@@ -45,11 +46,11 @@ h2 { font-size: 1.5rem; }
   border-bottom: 1px solid var(--fg);
 }
 
-/* yellow masthead band, after the Cahiers du Cinéma covers */
+/* banner band, after the Cahiers du Cinéma covers */
 .masthead {
   margin: 0 -2rem;
   padding: 1.5rem 2rem 1.25rem;
-  background: var(--accent);
+  background: var(--masthead);
   text-align: center;
 }
 
@@ -62,6 +63,14 @@ h2 { font-size: 1.5rem; }
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.03em;
+}
+
+/* yellow rule between title and subtitle, like the cover's yellow marks */
+.masthead-rule {
+  width: 4.5rem;
+  height: 4px;
+  background: var(--accent);
+  margin: 0.7rem auto 0;
 }
 
 /* subtitle line under the masthead, like the cover's issue strip */
