@@ -9,6 +9,9 @@
 
 * { box-sizing: border-box; }
 
+/* stop iOS from inflating text in landscape orientation */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
 ::selection { background: var(--accent); color: var(--fg); }
 
 body {
@@ -200,14 +203,28 @@ footer {
   .site-title { font-size: 1.4rem; }
   main { padding: 1rem 0.5rem 2.5rem; }
 
-  .tab { padding: 0.45rem 0.8rem; }
+  /* single scrollable tab strip instead of several wrapped rows */
+  .tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding-bottom: 0.25rem;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { padding: 0.55rem 0.9rem; white-space: nowrap; }
+
+  h1 { font-size: 1.6rem; }
+  h2 { font-size: 1.25rem; }
 
   table.grid th { padding: 0.45rem 0.5rem; font-size: 0.75rem; letter-spacing: 0.04em; }
   table.grid td { padding: 0.4rem 0.5rem; min-width: 7rem; }
 
   .film { font-size: 0.9rem; }
+  .film a { padding: 0.3rem 0; }
   .film-meta { font-size: 0.72rem; }
 
   .film-filter { gap: 0.4rem; }
-  .filter-btn { padding: 0.4rem 0.75rem; }
+  .filter-btn { padding: 0.55rem 0.9rem; }
 }

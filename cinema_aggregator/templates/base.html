@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d8d6d1">
   <title>{% block title %}{{ title }} — {{ ui }}{% endblock %}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,5 +27,12 @@
   {% if generated_at %}
   <footer>Stand: {{ generated_at.strftime('%d.%m.%Y %H:%M') }}</footer>
   {% endif %}
+  <script>
+    // On phones the tab bar is a horizontal strip; start it centered on the
+    // active tab. block:"nearest" keeps the page from scrolling vertically.
+    document.querySelectorAll(".tab.active").forEach(function (tab) {
+      tab.scrollIntoView({ inline: "center", block: "nearest" });
+    });
+  </script>
 </body>
 </html>
