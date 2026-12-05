@@ -109,7 +109,7 @@ def build_site(
     today_page = DayPage(
         day=today,
         title=TODAY_TITLE,
-        full_title=TODAY_TITLE,
+        full_title=f"{TODAY_TITLE}, {GERMAN_WEEKDAYS_FULL[today.weekday()]}, {today:%d.%m.%Y}",
         cinemas=cinemas,
         rows=rows,
         filename=TODAY_FILENAME,

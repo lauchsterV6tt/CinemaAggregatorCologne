@@ -157,7 +157,7 @@ def test_index_is_welcome_page_and_today_lives_on_heute(tmp_path):
     assert "<h1>Willkommen</h1>" in index
     assert "Wichtige Hinweise" in index
     heute = (out / "heute.html").read_text(encoding="utf-8")
-    assert "<h1>Heute</h1>" in heute
+    assert "<h1>Heute, Freitag, 20.11.2026</h1>" in heute
     assert "Early Film" in heute
     assert "A Cinema" in heute
     # no separate dated page for today
@@ -403,7 +403,7 @@ def test_cli_demo_build(tmp_path):
     index = (tmp_path / "site" / "index.html").read_text(encoding="utf-8")
     assert "<h1>Willkommen</h1>" in index
     heute = (tmp_path / "site" / "heute.html").read_text(encoding="utf-8")
-    assert "<h1>Heute</h1>" in heute
+    assert "<h1>Heute, " in heute
     # every date tab that is rendered must exist on disk (the fixture window
     # must cover at least one future day)
     tabs = re.findall(r'<a href="([^"]+)" class="tab', index)
