@@ -87,6 +87,9 @@ detail_url = "http://www.filmpalette-koeln.de/spielplan.html"
 name = "ODEON Lichtspieltheater Köln"
 scraper = "kinoheld"
 url = "https://www.odeon-koeln.de"
+# Kinoheld's per-show and per-film pages didn't hold usable film info in
+# practice, so link every title to the cinema's own site instead.
+detail_url = "https://www.odeon-koeln.de"
 timezone = "Europe/Berlin"
 cinema_id = "1018"
 cinema_path = "kino-koeln/odeon-lichtspieltheater-koeln"

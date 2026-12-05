@@ -61,44 +61,6 @@ def test_detail_links():
         )
 
 
-def test_movie_slug_links_to_film_page():
-    payload = {
-        "data": {
-            "programByDay": {
-                "data": [
-                    {
-                        "date": "2026-11-17",
-                        "showGroups": [
-                            {
-                                "name": "Some Film",
-                                "movie": {"title": "Some Film"},
-                                "shows": {
-                                    "data": [
-                                        {
-                                            "name": "17.11. 15:15",
-                                            "beginning": "2026-11-17T15:15:00+01:00",
-                                            "urlSlug": "3739398546",
-                                            "movie": {
-                                                "title": "Some Film",
-                                                "urlSlug": "some-film",
-                                            },
-                                        }
-                                    ]
-                                },
-                            }
-                        ],
-                    }
-                ]
-            }
-        }
-    }
-    found = kinoheld.parse_screenings(payload, SOURCE)
-    assert len(found) == 1
-    assert found[0].detail_url == (
-        "https://www.kinoheld.de/kino-koeln/odeon-lichtspieltheater-koeln/film/some-film"
-    )
-
-
 def test_show_movie_title_wins_over_group():
     payload = {
         "data": {
