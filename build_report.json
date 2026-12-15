@@ -7,7 +7,7 @@
       "screenings": 65
     },
     "filmpalette": {
-      "screenings": 62
+      "screenings": 57
     },
     "odeon": {
       "screenings": 79
@@ -34,5 +34,5 @@
       "screenings": 19
     }
   },
-  "total": 400
+  "total": 395
 }
