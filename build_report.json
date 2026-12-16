@@ -1,7 +1,7 @@
 {
   "sources": {
     "off-broadway": {
-      "screenings": 47
+      "screenings": 43
     },
     "filmhaus": {
       "screenings": 72
@@ -10,7 +10,7 @@
       "screenings": 48
     },
     "odeon": {
-      "screenings": 69
+      "screenings": 61
     },
     "kalk": {
       "screenings": 28
@@ -28,11 +28,11 @@
       "screenings": 6
     },
     "weisshaus": {
-      "screenings": 78
+      "screenings": 72
     },
     "cinenova": {
-      "screenings": 65
+      "screenings": 56
     }
   },
-  "total": 499
+  "total": 472
 }
