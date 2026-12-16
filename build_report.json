@@ -1,13 +1,13 @@
 {
   "sources": {
     "off-broadway": {
-      "screenings": 19
+      "screenings": 47
     },
     "filmhaus": {
-      "screenings": 62
+      "screenings": 72
     },
     "filmpalette": {
-      "screenings": 52
+      "screenings": 48
     },
     "odeon": {
       "screenings": 69
@@ -16,13 +16,13 @@
       "screenings": 28
     },
     "metropolis": {
-      "screenings": 84
+      "screenings": 76
     },
     "traumathek": {
       "screenings": 2
     },
     "filmforum": {
-      "screenings": 9
+      "screenings": 8
     },
     "filmclub": {
       "screenings": 6
@@ -34,5 +34,5 @@
       "screenings": 65
     }
   },
-  "total": 474
+  "total": 499
 }
