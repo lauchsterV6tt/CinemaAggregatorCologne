@@ -4,35 +4,35 @@
       "screenings": 39
     },
     "filmhaus": {
-      "screenings": 71
+      "screenings": 101
     },
     "filmpalette": {
-      "screenings": 41
+      "screenings": 34
     },
     "odeon": {
       "screenings": 55
     },
     "kalk": {
-      "screenings": 28
+      "screenings": 17
     },
     "metropolis": {
-      "screenings": 67
+      "screenings": 56
     },
     "traumathek": {
-      "screenings": 2
+      "screenings": 1
     },
     "filmforum": {
-      "screenings": 9
+      "screenings": 16
     },
     "filmclub": {
-      "screenings": 5
+      "screenings": 3
     },
     "weisshaus": {
-      "screenings": 66
+      "screenings": 67
     },
     "cinenova": {
       "screenings": 50
     }
   },
-  "total": 433
+  "total": 439
 }
