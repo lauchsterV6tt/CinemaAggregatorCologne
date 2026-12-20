@@ -1,38 +1,38 @@
 {
   "sources": {
     "off-broadway": {
-      "error": "HTTPSConnectionPool(host='www.off-broadway.de', port=443): Max retries exceeded with url: /programm (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.off-broadway.de', port=443) at 0x7fa2e9efac90>, 'Connection to www.off-broadway.de timed out. (connect timeout=20.0)'))"
+      "screenings": 30
     },
     "filmhaus": {
-      "screenings": 97
+      "screenings": 111
     },
     "filmpalette": {
-      "screenings": 27
+      "screenings": 18
     },
     "odeon": {
       "screenings": 40
     },
     "kalk": {
-      "screenings": 14
+      "screenings": 8
     },
     "metropolis": {
-      "screenings": 44
+      "screenings": 32
     },
     "traumathek": {
       "screenings": 1
     },
     "filmforum": {
-      "screenings": 16
+      "screenings": 15
     },
     "filmclub": {
       "screenings": 2
     },
     "weisshaus": {
-      "error": "HTTPSConnectionPool(host='www.weisshaus-kino.de', port=443): Max retries exceeded with url: /programm (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.weisshaus-kino.de', port=443) at 0x7fa2e8c0bbc0>, 'Connection to www.weisshaus-kino.de timed out. (connect timeout=20.0)'))"
+      "screenings": 56
     },
     "cinenova": {
       "screenings": 42
     }
   },
-  "total": 283
+  "total": 355
 }
