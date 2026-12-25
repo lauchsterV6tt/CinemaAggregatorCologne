@@ -4,7 +4,7 @@
       "screenings": 32
     },
     "filmhaus": {
-      "screenings": 132
+      "screenings": 131
     },
     "filmpalette": {
       "screenings": 45
@@ -13,7 +13,7 @@
       "screenings": 60
     },
     "kalk": {
-      "screenings": 17
+      "screenings": 14
     },
     "metropolis": {
       "screenings": 63
@@ -28,11 +28,11 @@
       "screenings": 7
     },
     "weisshaus": {
-      "screenings": 70
+      "screenings": 66
     },
     "cinenova": {
       "screenings": 60
     }
   },
-  "total": 501
+  "total": 493
 }
