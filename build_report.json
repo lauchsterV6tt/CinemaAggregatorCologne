@@ -1,22 +1,22 @@
 {
   "sources": {
     "off-broadway": {
-      "screenings": 40
+      "screenings": 37
     },
     "filmhaus": {
-      "screenings": 117
+      "screenings": 114
     },
     "filmpalette": {
       "screenings": 50
     },
     "odeon": {
-      "screenings": 82
+      "screenings": 74
     },
     "kalk": {
-      "screenings": 26
+      "screenings": 23
     },
     "metropolis": {
-      "screenings": 71
+      "screenings": 61
     },
     "traumathek": {
       "screenings": 1
@@ -25,14 +25,14 @@
       "screenings": 14
     },
     "filmclub": {
-      "screenings": 5
+      "screenings": 4
     },
     "weisshaus": {
-      "screenings": 65
+      "screenings": 60
     },
     "cinenova": {
-      "screenings": 86
+      "screenings": 75
     }
   },
-  "total": 557
+  "total": 513
 }
